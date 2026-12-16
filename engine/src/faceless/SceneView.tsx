@@ -4,7 +4,7 @@ import { enter, exit, revealStyle } from "./anim";
 import { CardView } from "./Cards";
 import { Icon } from "./icons";
 import { fontFamily, SAFE, wordCss, type Theme } from "./theme";
-import type { Scene, Word } from "./types";
+import type { Card, Scene, Word } from "./types";
 
 const BIG = 108; // px, emphasis words at 1080 wide
 const SMALL = 60; // px, connecting words
@@ -142,7 +142,7 @@ export const SceneView: React.FC<{ scene: Scene; t: Theme }> = ({ scene, t }) =>
       ) : (
         text
       )}
-      {scene.card && frame >= scene.card.f ? <CardView card={scene.card} t={t} /> : null}
+      {scene.card && frame >= scene.card.f ? <CardView card={scene.card as Card} t={t} /> : null}
     </div>
   );
 };

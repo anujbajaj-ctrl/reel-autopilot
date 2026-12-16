@@ -1,0 +1,243 @@
+{
+  "slug": "ai-ko-ek-example",
+  "title": "AI ko ek example do, answer better",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 2.8,
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "AI ka answer <boring> lagta hai? [Ek example] do.",
+      "card": {
+        "type": "board",
+        "label": "AI ka answer",
+        "title": "Boring lagta hai?",
+        "value": "ZZZ",
+        "items": [
+          {
+            "text": "Generic caption",
+            "label": "Example",
+            "icon": "pencil",
+            "tone": "red",
+            "at": 4
+          }
+        ]
+      },
+      "stamp": {
+        "text": "1 EXAMPLE DO",
+        "tone": "brand",
+        "at": 8
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Tum bas likhte ho: [caption] likho. AI apne hisaab se <guess> karta hai.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Ek caption likho",
+            "at": 3
+          },
+          {
+            "from": "ai",
+            "text": "Best quality product. Shop now!",
+            "tone": "red",
+            "at": 9
+          }
+        ],
+        "pills": [
+          {
+            "text": "Guess",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "AI ko tumhara [style] nahi pata. Isliye answer <generic> aata hai.",
+      "card": {
+        "type": "list",
+        "title": "AI ko nahi pata",
+        "icon": "question",
+        "items": [
+          {
+            "text": "Tumhara style",
+            "tone": "red",
+            "at": 4
+          },
+          {
+            "text": "Tumhari language",
+            "tone": "red",
+            "at": 6
+          },
+          {
+            "text": "Kaisa answer chahiye",
+            "tone": "red",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "reveal",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Fix simple hai. Prompt mein [ek example] paste karo.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Prompt likho",
+            "icon": "pencil",
+            "at": 4
+          },
+          {
+            "text": "Example paste karo",
+            "icon": "copy",
+            "at": 7
+          },
+          {
+            "text": "Phir bhejo",
+            "icon": "send",
+            "at": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Bas ye likho: [Is example] jaisa likho.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is example jaisa likho: (apna example yahan)",
+        "copyAt": 7
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Phir AI tumhara [tone] aur [format] pakad leta hai.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Is example jaisa likho: Chai ready. Kaam shuru.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "Laptop on. Focus shuru.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Same tone",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Same format",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Matlab lamba prompt nahi, ek achha [example] chahiye.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Lamba prompt",
+          "text": "Phir bhi generic answer"
+        },
+        "b": {
+          "label": "Ek example",
+          "text": "Tumhare style ka answer"
+        },
+        "bAt": 5,
+        "winAt": 7
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle prompt mein kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ka": "का",
+    "lagta": "लगता",
+    "hai": "है",
+    "ek": "एक",
+    "do": "दो",
+    "tum": "तुम",
+    "bas": "बस",
+    "likhte": "लिखते",
+    "ho": "हो",
+    "likho": "लिखो",
+    "apne": "अपने",
+    "hisaab": "हिसाब",
+    "se": "से",
+    "karta": "करता",
+    "ko": "को",
+    "tumhara": "तुम्हारा",
+    "nahi": "नहीं",
+    "pata": "पता",
+    "isliye": "इसलिए",
+    "aata": "आता",
+    "mein": "में",
+    "karo": "करो",
+    "ye": "ये",
+    "is": "इस",
+    "jaisa": "जैसा",
+    "phir": "फिर",
+    "aur": "और",
+    "pakad": "पकड़",
+    "leta": "लेता",
+    "matlab": "मतलब",
+    "lamba": "लंबा",
+    "achha": "अच्छा",
+    "chahiye": "चाहिए"
+  },
+  "caption": "AI ka answer boring lagta hai? Prompt mein bas ek example paste karo 👇\n\n\"Is example jaisa likho.\"\n\nAb AI guess nahi karega. Example se tumhara tone aur format pakad lega, phir usi style mein likhega. ChatGPT, Claude, Gemini, sab mein try karo.\n\nSave karo, agle prompt mein kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiprompts #chatgpttips #promptengineering",
+  "topic": "AI ko ek example do, answer turant better ho jata hai"
+}

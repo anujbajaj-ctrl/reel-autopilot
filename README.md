@@ -15,13 +15,13 @@ topic -> script -> voice -> visuals -> captions -> output/<slug>.mp4 -> (--post)
 
 - **Who it is for:** Indian creators, students, founders and small D2C sellers who already use AI but get generic answers.
 - **Reason to follow:** every reel ends with one line or habit you can copy into ChatGPT, Claude or Gemini right away.
-- **Look:** charcoal, paper and orange `#F5A623`, Inter with a serif italic accent, the same cartoon presenter, the same end card.
+- **Look:** a pale page with a plus grid, the spoken sentence as a headline that fills in word by word (Inter + Playfair Display italic), numbered tickets, one big animated object per idea (phone chat, checklist, copy card, before/after), and the cartoon presenter with his gesturing hand on the hook, the copy card and the end card. `"accent"` in `config.json` switches the colour: `blue` or `orange`. The first reel used an older charcoal look, still in `engine/src/faceless/studio/`.
 
 ## How it works
 
 | Step | What happens | Where |
 |---|---|---|
-| 1. Script | `claude -p` (your own Claude plan, no API key) writes 8 scenes: hook, pain, reason, fix, line to copy, result, payoff, follow. A validator checks length, structure, caption and banned promises, and asks for one rewrite if needed. | `autopilot/writer.py` |
+| 1. Script | `claude -p` (your own Claude plan, no API key) writes 8 scenes: hook, pain, reason, fix, line to copy, result, payoff, follow. A validator checks length, structure, that every text fits its slot, caption and banned promises, and asks for one rewrite if needed. | `autopilot/writer.py` |
 | 2. Voice | ElevenLabs free tier. Hindi words are sent in Devanagari so they are pronounced properly. The API returns the time of every character. | `engine/scripts/faceless/elevenlabs.mjs` |
 | 3. Captions | Those times put each word on screen when it is spoken. An `.srt` is written too. | `engine/scripts/faceless/make.mjs` |
 | 4. Visuals | Remotion draws the scenes in code (no stock video): 1080x1920, 30 fps. | `engine/src/` |
@@ -34,7 +34,8 @@ topic -> script -> voice -> visuals -> captions -> output/<slug>.mp4 -> (--post)
 You need Python 3.10+, Node 20+, FFmpeg on PATH, and Claude Code logged in.
 
 ```
-pip install numpy scipy
+python -m venv .venv
+.venv\Scripts\python -m pip install numpy scipy      (macOS/Linux: .venv/bin/python)
 cd engine && npm ci && cd ..
 copy .env.example .env        (macOS/Linux: cp .env.example .env)
 ```
@@ -46,8 +47,8 @@ Put your ElevenLabs key in `.env`. Windows on ARM: Remotion needs an x64 Node, s
 ```
 python make.py "your topic"                             write, voice, render
 python make.py --next                                   same, with the next line of topics.txt
-python make.py --next --post                            same, and publish
-python make.py --script scripts/ai-ko-5-sawaal.json     re-render an existing script (no Claude needed)
+python make.py --next --post                            post the oldest finished reel; if none is waiting, make one and post it
+python make.py --script scripts/ai-ko-ek-example.json   re-render an existing script (no Claude needed)
 python -m autopilot.instagram output/<slug>.mp4         post a reel you have reviewed
 ```
 
@@ -63,16 +64,18 @@ powershell -ExecutionPolicy Bypass -File schedule.ps1 -Remove  stop
 
 Needed once, only for `--post`:
 
-1. The Instagram account must be Business or Creator and linked to a Facebook Page.
-2. At [developers.facebook.com](https://developers.facebook.com/apps) create a Business app and add Instagram with **Facebook Login for Business** (uploading a local file is not available with Instagram Login).
-3. Get a long-lived token with `instagram_basic`, `instagram_content_publish` and `pages_read_engagement`.
-4. Put the token and the Instagram user ID in `.env`, then run `python -m autopilot.instagram --check`. It posts nothing.
+1. The Instagram account must be Business or Creator and public. No Facebook Page is needed.
+2. At [developers.facebook.com](https://developers.facebook.com/apps) create an app with the Instagram use case, choose **API setup with Instagram login** and add your account under App roles as an Instagram tester.
+3. Click **Generate token** next to your account and put it in `.env` as `INSTAGRAM_ACCESS_TOKEN`. It lasts 60 days; every posting run renews it.
+4. Run `python -m autopilot.instagram --check`. It posts nothing. `--test output/<slug>.mp4` also uploads and processes a video without publishing it.
+
+Instagram fetches the video from a public link, so the tool first pushes the MP4 to this repo. Your fork must be public and `git push` must work without a prompt.
 
 ## Limits
 
 - The ElevenLabs free plan has 10,000 characters a month and one reel uses about 400. Free audio is for non-commercial use with credit, so captions carry "Voice: ElevenLabs (AI)".
-- A render takes about 5 minutes on a Snapdragon laptop, where Node runs under emulation.
+- A render takes 2-5 minutes on a Snapdragon laptop, where Node runs under emulation. The PC must be on; it is kept awake during a run.
 
 ## Secrets
 
-Keys live only in `.env`, which is git-ignored. The Instagram token is sent in a header, never in a URL or a log.
+Keys live only in `.env`, which is git-ignored. The Instagram token is never written to a log.

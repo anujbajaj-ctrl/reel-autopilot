@@ -190,6 +190,7 @@ scenes.forEach((s, i) => {
 
 const cardOf = (s) => {
   if (!s.card) return undefined;
+  if (clean) return { ...atToFrame(s.card, s), f: s.card.at ? wordF(s, s.card.at) : s.startF + 2 };
   const { at, itemsAt, ...c } = s.card;
   const wf = (n) => s.words[Math.min(s.words.length, Math.max(1, n)) - 1].f;
   const f = at ? wf(at) : s.words[0].f + 4;
@@ -204,6 +205,38 @@ const cardOf = (s) => {
   }
   return { ...c, f };
 };
+
+const clean = spec.style === "clean";
+const wordF = (s, n) => s.words[Math.min(s.words.length, Math.max(1, n)) - 1].f;
+// Clean style: word numbers can sit anywhere inside a card: at -> f, bAt -> bF, copyAt -> copyF, winAt -> winF.
+const atToFrame = (v, s) =>
+  Array.isArray(v)
+    ? v.map((x) => atToFrame(x, s))
+    : v && typeof v === "object"
+      ? Object.fromEntries(Object.entries(v).map(([k, x]) => (k === "at" ? ["f", wordF(s, x)] : /^[a-z]+At$/.test(k) ? [k.slice(0, -2) + "F", wordF(s, x)] : [k, atToFrame(x, s)])))
+      : v;
+
+// Clean style: the headline shows one phrase at a time. A phrase ends at punctuation; long ones are split evenly into
+// parts of at most 5 words, so no word is left alone on screen.
+if (clean) {
+  let chunk = -1;
+  for (const s of scenes) {
+    const phrases = [[]];
+    for (const w of s.words) {
+      phrases.at(-1).push(w);
+      if (/[,.:;!?]$/.test(w.text)) phrases.push([]);
+    }
+    for (const p of phrases.filter((x) => x.length)) {
+      const size = Math.ceil(p.length / Math.ceil(p.length / 5));
+      let n = size; // start a new part when the last one is full, but never inside a [two word] bracket
+      for (const w of p) {
+        if (n >= size && !w.glue) (chunk++, (n = 0));
+        w.chunk = chunk;
+        n++;
+      }
+    }
+  }
+}
 
 // Studio style: spoken words are shown as captions in chunks of up to 3 words, cut at punctuation and line breaks.
 const studio = spec.style === "studio";
@@ -220,8 +253,6 @@ if (studio) {
     }
   }
 }
-const wordF = (s, n) => s.words[Math.min(s.words.length, Math.max(1, n)) - 1].f;
-
 const timeline = {
   slug,
   fps: FPS,
@@ -231,6 +262,7 @@ const timeline = {
   theme: spec.theme ?? "paper",
   style: spec.style ?? "kinetic",
   handle: spec.handle ?? "@anuj_bajaj17",
+  accent: spec.accent,
   palette: spec.palette,
   meter: spec.meter && {
     ...spec.meter,
@@ -252,11 +284,12 @@ const timeline = {
     title: s.title,
     ghost: s.ghost,
     step: s.step,
+    ticket: s.ticket,
     stamp: s.stamp ? { text: s.stamp.text, tone: s.stamp.tone, f: wordF(s, s.stamp.at ?? s.words.length) + 2 } : undefined,
     strike: s.strike ? { f: wordF(s, s.strike.at ?? 1) } : undefined,
     hero: s.hero,
     character: s.character ? { src: s.character.src ?? "anuj-presenter.png", side: s.character.side, f: wordF(s, s.character.at ?? 1) - 2 } : undefined,
-    end: s.end ? { name: s.end.name ?? "Anuj Bajaj", tagline: s.end.tagline, followF: wordF(s, s.end.followAt ?? 1) } : undefined,
+    end: s.end ? { name: s.end.name ?? "Anuj Bajaj", tagline: s.end.tagline, note: s.end.note, followF: wordF(s, s.end.followAt ?? 1) } : undefined,
   })),
 };
 
@@ -270,6 +303,17 @@ for (const s of timeline.scenes) {
     if (w.style !== "plain" && t - lastPop > 0.45) sfx.push({ kind: "tick", t, gainDb: -17 }), (lastPop = t);
   }
   if (s.card) sfx.push({ kind: s.card.type === "comment" || s.card.type === "follow" ? "ding" : "swish", t: sec(s.card.f), gainDb: s.card.type === "comment" || s.card.type === "follow" ? -16 : -21 });
+}
+if (clean) {
+  // a soft whoosh on each section change, a tick on each object that lands, a ding on the follow button
+  const landed = (v, out = []) => (v && typeof v === "object" && Object.entries(v).forEach(([k, x]) => (typeof x === "number" && /^(f|[a-z]+F)$/.test(k) ? out.push(x) : landed(x, out))), out);
+  (sfx.length = 0), (lastPop = -99);
+  for (const [i, s] of timeline.scenes.entries()) {
+    if (i) sfx.push({ kind: "swish", t: Math.max(0, sec(s.startF) - 0.1), gainDb: -19 });
+    for (const f of [...new Set(landed(s.card))].sort((a, b) => a - b)) if (sec(f) - lastPop > 0.3) sfx.push({ kind: "tick", t: sec(f), gainDb: -16 }), (lastPop = sec(f));
+    if (s.stamp) sfx.push({ kind: "ding", t: sec(s.stamp.f), gainDb: -20 });
+    if (s.end) sfx.push({ kind: "ding", t: sec(s.end.followF), gainDb: -16 });
+  }
 }
 const ctaScene = timeline.scenes.find((s) => s.card?.type === "comment" || s.card?.type === "follow") ?? timeline.scenes.at(-1);
 const plan = {

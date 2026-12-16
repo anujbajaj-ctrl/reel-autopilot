@@ -1,0 +1,31 @@
+1
+00:00:00,067 --> 00:00:03,233
+AI ka answer boring lagta hai? Ek example do.
+
+2
+00:00:03,400 --> 00:00:08,433
+Tum bas likhte ho: caption likho. AI apne hisaab se guess karta hai.
+
+3
+00:00:08,600 --> 00:00:13,067
+AI ko tumhara style nahi pata. Isliye answer generic aata hai.
+
+4
+00:00:13,233 --> 00:00:17,200
+Fix simple hai. Prompt mein ek example paste karo.
+
+5
+00:00:17,367 --> 00:00:20,533
+Bas ye likho: Is example jaisa likho.
+
+6
+00:00:20,700 --> 00:00:23,767
+Phir AI tumhara tone aur format pakad leta hai.
+
+7
+00:00:23,933 --> 00:00:26,767
+Matlab lamba prompt nahi, ek achha example chahiye.
+
+8
+00:00:26,933 --> 00:00:31,133
+Save karo, aur follow karo.

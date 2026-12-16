@@ -42,8 +42,22 @@ export type Card = CardBase &
     | { type: "compare"; a: { label: string; text: string }; b: { label: string; text: string }; bF: number; winF?: number; question?: string }
   );
 
-/** Studio style: overlays on the centre visual. `f` = frame it lands. */
-export type Stamp = { text: string; tone?: "red" | "brand" | "green"; f: number };
+/** Clean style: one big visual per scene. Every `f` is a frame make.mjs resolved from an `at` word number. */
+export type Tone = "red" | "brand" | "green";
+export type Pill = { text: string; icon?: string; tone?: Tone; side?: "left" | "right"; f: number };
+export type Item = { text: string; label?: string; icon?: string; tone?: Tone; f?: number };
+export type CleanCard = CardBase &
+  (
+    | { type: "board"; label: string; title: string; value: string; items?: Item[] }
+    | { type: "phone"; title?: string; sub?: string; messages: { from: "me" | "ai"; text: string; tone?: Tone; f?: number }[]; pills?: Pill[] }
+    | { type: "copy"; title: string; text: string; copyF?: number }
+    | { type: "list"; title: string; icon?: string; items: Item[] }
+    | { type: "compare"; a: { label: string; text: string }; b: { label: string; text: string }; bF?: number; winF?: number }
+    | { type: "flow"; items: Item[] }
+  );
+
+/** Overlays on the centre visual. `f` = frame it lands. */
+export type Stamp = { text: string; tone?: Tone; f: number };
 export type Strike = { f: number };
 
 export type Scene = {
@@ -55,7 +69,7 @@ export type Scene = {
   /** Font-size multiplier for this scene's text (1 = default). */
   size?: number;
   words: Word[];
-  card?: Card;
+  card?: Card | CleanCard;
   // ---- studio style only
   bg?: "dark" | "light" | "brand";
   /** Top title; *word* = serif italic. Not spoken. */
@@ -71,7 +85,9 @@ export type Scene = {
   /** Full-screen image behind the section (slow zoom), e.g. the finished ad on the hook. */
   hero?: { src: string };
   /** End card: wordmark + follow button (button flips to "Following" at followF). */
-  end?: { name: string; tagline?: string; followF: number };
+  end?: { name: string; tagline?: string; note?: string; followF: number };
+  /** Clean style: numbered ticket above the headline. */
+  ticket?: { n: number; name: string };
 };
 
 export type Timeline = {
@@ -81,8 +97,10 @@ export type Timeline = {
   height: number;
   durationInFrames: number;
   theme: "paper" | "charcoal";
-  /** "kinetic" (paper + big words, default) or "studio" (sectioned UI look). */
-  style?: "kinetic" | "studio";
+  /** "clean" (pale page, headline that fills in; the default), "studio" (sectioned UI look) or "kinetic" (big words). */
+  style?: "kinetic" | "studio" | "clean";
+  /** Clean style: "blue" or "orange". */
+  accent?: string;
   handle?: string;
   /** 2-3 hex colours for the background mesh / bokeh (defaults to brand orange + blue + sage). */
   palette?: string[];

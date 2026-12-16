@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, type CalculateMetadataFunction } from "remotion";
+import { CleanReel } from "./clean/Clean";
 import { SceneView } from "./SceneView";
 import { StudioReel } from "./studio/Studio";
 import { THEMES } from "./theme";
@@ -24,6 +25,7 @@ export const calculateFacelessMetadata: CalculateMetadataFunction<FacelessProps>
 export const FacelessReel: React.FC<FacelessProps> = ({ timeline }) => {
   const frame = useCurrentFrame();
   if (!timeline) return null;
+  if (timeline.style === "clean") return <CleanReel tl={timeline} />;
   if (timeline.style === "studio") return <StudioReel tl={timeline} />;
   const t = THEMES[timeline.theme] ?? THEMES.paper;
   return (

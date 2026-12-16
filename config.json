@@ -4,6 +4,7 @@
   "niche": "AI workflows you can copy today, in Hinglish",
   "audience": "Indian creators, students, founders and small D2C sellers, 18-35",
   "tagline": "AI workflows · Self growth",
+  "accent": "blue",
   "voice": {
     "provider": "elevenlabs",
     "voiceId": "TX3LPaxmHKxFdv7VOQHJ",

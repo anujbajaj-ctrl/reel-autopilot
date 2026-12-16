@@ -11,7 +11,7 @@ import { CardView, clock } from "../Cards";
 import { Img } from "remotion";
 import { Icon } from "../icons";
 import { fontFamily as sans, THEMES } from "../theme";
-import type { Scene, Timeline, Word } from "../types";
+import type { Card, Scene, Timeline, Word } from "../types";
 
 const { fontFamily: serif } = loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 const { fontFamily: mono } = loadMono("normal", { weights: ["500", "700"], subsets: ["latin"] });
@@ -441,7 +441,7 @@ const Section: React.FC<{ s: Scene; tl: Timeline; frame: number }> = ({ s, tl, f
               filter: s.strike && frame >= s.strike.f + 8 ? "grayscale(0.85) opacity(0.75)" : undefined,
             }}
           >
-            <CardView card={s.card} t={THEMES.paper} />
+            <CardView card={s.card as Card} t={THEMES.paper} />
           </div>
           {s.strike ? (
             <div style={{ position: "absolute", left: 160, right: 160, top: "38%", bottom: "38%" }}>

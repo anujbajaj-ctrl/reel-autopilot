@@ -6,11 +6,19 @@ import subprocess
 
 from .common import CONFIG, ROOT, log
 
-CARDS = {  # card type -> fields it must have
-    "ai": ["title", "lines"], "list": ["title", "items"], "prompt": ["title", "text"], "tool": ["name", "tagline"],
-    "compare": ["a", "b", "bAt"], "chat": ["name", "text"],
+ICONS = "bolt calendar chat check clock copy file idea list pencil question repeat save search send spark target user".split()
+TONES = {"red", "green", "brand"}
+# Longest text that fits each slot of the "clean" layout. "items.text" = the text of every entry in items.
+CARDS = {
+    "board": {"label": 22, "title": 18, "value": 6, "items.text": 20, "items.label": 14},
+    "phone": {"messages.text": 90, "pills.text": 11},
+    "copy": {"title": 26, "text": 130},
+    "list": {"title": 24, "items.text": 28},
+    "compare": {"a.label": 14, "a.text": 34, "b.label": 14, "b.text": 34},
+    "flow": {"items.text": 20},
 }
-BACKGROUNDS = {"dark", "light", "brand"}
+COUNTS = {"board": ("items", 1, 2), "phone": ("messages", 1, 3), "list": ("items", 2, 4), "flow": ("items", 2, 3)}
+OPTIONAL = {"items.label", "pills.text"}
 
 PROMPT = """You write short Instagram Reels for {handle}.
 Niche: {niche}. Audience: {audience}.
@@ -22,7 +30,7 @@ Return ONE JSON object and nothing else (no markdown fence). Follow the structur
 
 Story rules
 - One idea only. 8 scenes, 60-95 spoken words in total, one or two short sentences per scene, Roman Hinglish.
-- Scene "hook": the strongest claim or question, understandable in 2 seconds, no greeting. It must have a card.
+- Scene "hook": the strongest claim or question, understandable in 2 seconds, no greeting. Card "board" with exactly 1 item, plus a "stamp" with the promise.
 - Then: the pain, why it happens, the fix, exactly what to copy or do, what changes, and a one-line payoff ("Matlab ...").
 - Last scene has id "end", text "Save karo, aur follow karo." and the same "end" block as the example.
 - The viewer must leave with something they can copy or do today.
@@ -33,10 +41,16 @@ Truth rules (important)
 - No promise to send a DM and no comment-keyword ask: nobody is there to answer automatically.
 
 Format rules
-- "slug": short kebab-case. "title" per scene: at most 22 characters, *one part* in asterisks. "ghost": one word, at most 8 letters.
-- [ ] around the one or two key words of each scene's text. "at", "itemsAt", "bAt", "winAt", "followAt" are word numbers inside that scene's text.
-- Card types: {cards}. At most 3 list items. Each card line at most 26 characters.
-- "bg": dark for hook, reveal and payoff; light for explaining; brand for the one line to copy.
+- "slug": short kebab-case. The spoken text is also the big headline on screen, so keep every sentence short.
+- In "text": [ ] around the key words, < > around a negative word (shown in red). About one marked word in four.
+- The presenter (Anuj's cartoon) appears by himself on the hook, on "copy" cards and at the end. Every reel has exactly one "copy" card: the line the viewer should copy.
+- Every scene except the last has one "card", the visual that SHOWS what the sentence says. Use at least 4 different types:
+  board = dark sign with a glowing value, plus 1-2 small cards. phone = an AI chat with 1-3 messages (from "me" or "ai") and up to 2 pills at its sides.
+  copy = the line to copy, with a Copy button. list = 2-4 rows that get ticked. compare = old note "a" against new card "b". flow = 2-3 steps.
+- "at", "bAt", "winAt", "copyAt", "followAt" are word numbers inside that scene's own text: the moment that thing appears. Follow the order of speech.
+- "tone": red for bad, green for good, or leave it out. "icon": one of {icons}.
+- Longest text per slot, in characters: {limits}. All messages of one phone together: 130. "stamp" text: 16. No emoji in cards.
+- "ticket": the numbered step above the headline, n from 1 to at most 5 in order, name at most 18 characters. Scenes of the same step share it. None on hook, payoff and end.
 - "say": every Hindi word used in the spoken text (lower case, no punctuation) mapped to Devanagari; digits mapped to Hindi words; leave English words out.
 - "caption": the first line works on its own, one ask (save), ends with the follow line, "Voice: ElevenLabs (AI)" and exactly 3 specific hashtags.
 """
@@ -44,6 +58,60 @@ Format rules
 
 def words(text):
     return [w for w in re.sub(r"[\[\]{}<>]", "", text).split() if re.search(r"\w", w)]
+
+
+def slot(card, path):
+    """Values of "title", "a.text" or "items.text" (one per entry) in a card."""
+    head, _, tail = path.partition(".")
+    value = card.get(head)
+    if not tail:
+        return [value]
+    return [x.get(tail) if isinstance(x, dict) else None for x in (value if isinstance(value, list) else [value])] if value else []
+
+
+def walk(v):
+    """Every (key, value) pair inside a card, however deep."""
+    if isinstance(v, dict):
+        for k, x in v.items():
+            yield k, x
+            yield from walk(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from walk(x)
+
+
+def card_problems(name, card, n):
+    kind = card.get("type")
+    if kind not in CARDS:
+        return [f"{name}: unknown card type {kind}"]
+    out = []
+    for path, limit in CARDS[kind].items():
+        values = slot(card, path)
+        if path not in OPTIONAL and (not values or not all(isinstance(v, str) and v.strip() for v in values)):
+            out.append(f"{name}: card {kind} needs {path}")
+        for v in values:
+            if isinstance(v, str) and len(v) > limit:
+                out.append(f'{name}: {kind} {path} "{v}" is {len(v)} characters, at most {limit}')
+            if isinstance(v, str) and any(len(w) > 16 for w in v.split()):
+                out.append(f'{name}: a word in "{v}" is too long for the card')
+    if kind in COUNTS:
+        field, low, high = COUNTS[kind]
+        if not low <= len(card.get(field) or []) <= high:
+            out.append(f"{name}: {kind} needs {low}-{high} {field}")
+    if kind == "phone" and sum(len(m.get("text", "")) for m in card.get("messages") or []) > 130:
+        out.append(f"{name}: the phone messages are longer than 130 characters together")
+    if len(card.get("pills") or []) > 2:
+        out.append(f"{name}: at most 2 pills")
+    for key, v in walk(card):
+        if re.fullmatch(r"at|[a-z]+At", key) and not (isinstance(v, int) and 1 <= v <= n):
+            out.append(f"{name}: {key} must be a word number from 1 to {n}")
+        if key == "icon" and v not in ICONS:
+            out.append(f"{name}: unknown icon {v}")
+        if key == "tone" and v not in TONES:
+            out.append(f"{name}: unknown tone {v}")
+    if any(not isinstance(p.get("at"), int) for p in card.get("pills") or []):
+        out.append(f'{name}: every pill needs "at"')
+    return out
 
 
 def problems(s):
@@ -59,29 +127,38 @@ def problems(s):
         out.append(f"{total} spoken words, need 50-105")
     if scenes and (scenes[0].get("id") != "hook" or not scenes[0].get("card")):
         out.append('the first scene must have id "hook" and a card')
+    if scenes and s.get("style") != "studio":  # these two scenes carry the presenter, who must be in every reel
+        hook = scenes[0].get("card") or {}
+        if hook.get("type") != "board" or len(hook.get("items") or []) != 1:
+            out.append('the hook card must be a "board" with exactly 1 item')
+        if sum((x.get("card") or {}).get("type") == "copy" for x in scenes) != 1:
+            out.append('exactly one scene needs a "copy" card')
     if scenes and not scenes[-1].get("end"):
         out.append('the last scene needs the "end" block')
     ids = [x.get("id") for x in scenes]
     if len(set(ids)) != len(ids):
         out.append("scene ids must be unique")
+    step = 0
     for x in scenes:
         name, n = x.get("id"), len(words(x.get("text", "")))
         if not 3 <= n <= 18:
             out.append(f"{name}: {n} words, need 3-18")
-        if x.get("bg") not in BACKGROUNDS:
-            out.append(f"{name}: bg must be dark, light or brand")
-        if len(x.get("title", "").replace("*", "")) > 26:
-            out.append(f"{name}: title is too long")
-        if len(x.get("ghost", "")) > 9:
-            out.append(f"{name}: ghost is too long")
-        card = x.get("card")
-        if card:
-            missing = [f for f in CARDS.get(card.get("type"), ["(unknown card type)"]) if f not in card]
-            if missing:
-                out.append(f"{name}: card {card.get('type')} is missing {', '.join(missing)}")
-            numbers = [card.get("at"), card.get("bAt"), card.get("winAt"), *card.get("itemsAt", [])]
-            if any(k is not None and not (isinstance(k, int) and 1 <= k <= n) for k in numbers):
-                out.append(f"{name}: a word number is outside 1-{n}")
+        if s.get("style") == "studio":  # scripts in the older look were checked when they were made
+            continue
+        if x.get("card"):
+            out += card_problems(name, x["card"], n)
+        elif not x.get("end"):
+            out.append(f"{name}: needs a card")
+        stamp = x.get("stamp")
+        if stamp and not (0 < len(stamp.get("text", "")) <= 16 and isinstance(stamp.get("at"), int) and 1 <= stamp["at"] <= n and stamp.get("tone", "brand") in TONES):
+            out.append(f"{name}: stamp needs text of at most 16 characters and at from 1 to {n}")
+        ticket = x.get("ticket")
+        if ticket:
+            if ticket.get("n") not in (step, step + 1) or not 1 <= ticket["n"] <= 5 or not 0 < len(ticket.get("name", "")) <= 18:
+                out.append(f"{name}: ticket needs the next number (1-5) and a name of at most 18 characters")
+            step = ticket.get("n") or step
+    if s.get("style") != "studio" and len({x["card"].get("type") for x in scenes if x.get("card")}) < 4:
+        out.append("use at least 4 different card types")
     caption = s.get("caption", "")
     if len(re.findall(r"#\w+", caption)) != 3:
         out.append("caption needs exactly 3 hashtags")
@@ -106,8 +183,9 @@ def ask_claude(prompt):
 
 
 def write(topic):
-    example = (ROOT / "scripts" / "ai-ko-5-sawaal.json").read_text(encoding="utf-8")
-    prompt = PROMPT.format(topic=topic, example=example, cards=", ".join(CARDS), **{k: CONFIG[k] for k in ("handle", "niche", "audience")})
+    example = (ROOT / "scripts" / "ai-ko-ek-example.json").read_text(encoding="utf-8")
+    limits = "; ".join(f"{kind}: " + ", ".join(f"{k} {v}" for k, v in slots.items()) for kind, slots in CARDS.items())
+    prompt = PROMPT.format(topic=topic, example=example, icons=", ".join(ICONS), limits=limits, **{k: CONFIG[k] for k in ("handle", "niche", "audience")})
     found = []
     for attempt in range(2):
         extra = f"\n\nYour last version had these problems, fix all of them:\n- " + "\n- ".join(found) if found else ""
@@ -117,6 +195,6 @@ def write(topic):
         except ValueError as err:
             script, found = None, [f"the reply was not valid JSON ({err})"]
         if not found:
-            return {**script, "topic": topic, "style": "studio", "handle": CONFIG["handle"], "language": "hi"}
+            return {**script, "topic": topic, "style": "clean", "endHoldSeconds": 2.8, "handle": CONFIG["handle"], "language": "hi"}
         log(f"script attempt {attempt + 1}: {'; '.join(found)}")
     raise SystemExit("Claude did not produce a usable script after 2 tries. Nothing was rendered or posted.")
