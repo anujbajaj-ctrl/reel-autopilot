@@ -1,0 +1,8 @@
+# One topic per line. `python make.py --next` takes the first one that is not in history.json yet.
+# Only add things that are true and useful: general AI skills, not results you have not had.
+AI ko ek example do, answer turant better ho jata hai
+AI se apna idea todwao: "is idea ki 3 sabse badi kamiyan batao"
+Lambe PDF ko samajhne ka sahi tarika: summary nahi, sawaal pucho
+AI ko role do: "tum ek strict editor ho"
+AI ka answer check kaise karein: source maango
+Ek hi chat mein sab mat pucho: naya topic, nayi chat

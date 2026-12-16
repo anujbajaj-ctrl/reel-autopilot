@@ -1,0 +1,48 @@
+"""Settings, secrets and the run history."""
+import json
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+HISTORY = ROOT / "history.json"
+for stream in (sys.stdout, sys.stderr):  # Windows consoles default to a code page without Hindi or emoji
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+
+
+def _read_env(path):
+    values = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            key, sep, value = line.partition("=")
+            if sep and not key.strip().startswith("#") and value.strip():
+                values[key.strip()] = value.strip().strip("\"'")
+    return values
+
+
+# .env in this repo wins; the neighbouring reel-studio/.env is a fallback so the ElevenLabs key is not stored twice.
+_ENV = {**_read_env(ROOT.parent / "reel-studio" / ".env"), **_read_env(ROOT / ".env")}
+
+
+def env(key):
+    return os.environ.get(key) or _ENV.get(key)
+
+
+def log(message):
+    print(f"[reel-autopilot] {message}", flush=True)
+
+
+def history():
+    return json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
+
+
+def save_history(**row):
+    rows = history() + [{"at": datetime.now().isoformat(timespec="seconds"), **row}]
+    HISTORY.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def used_topics():
+    return {r["topic"] for r in history() if r["status"] in ("posted", "ready")}

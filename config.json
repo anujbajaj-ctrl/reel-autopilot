@@ -1,0 +1,16 @@
+{
+  "handle": "@anuj_bajaj17",
+  "name": "Anuj Bajaj",
+  "niche": "AI workflows you can copy today, in Hinglish",
+  "audience": "Indian creators, students, founders and small D2C sellers, 18-35",
+  "tagline": "AI workflows · Self growth",
+  "voice": {
+    "provider": "elevenlabs",
+    "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+    "voiceName": "Liam - Energetic, Social Media Creator (premade: works on the free plan)",
+    "model": "eleven_multilingual_v2",
+    "settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.08 }
+  },
+  "pronounce": { "AI": "A.I." },
+  "instagram": { "apiVersion": "v27.0", "shareToFeed": true }
+}

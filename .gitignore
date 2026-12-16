@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+node_modules/
+engine/out/
+engine/faceless/
+engine/public/faceless/*/
+!engine/public/faceless/character/
+logs/
