@@ -8,7 +8,8 @@ python make.py "AI ko ek example do, answer better ho jata hai"
 topic -> script -> voice -> visuals -> captions -> output/<slug>.mp4 -> (--post) Instagram
 ```
 
-**Watch a finished reel:** [`output/ai-ko-5-sawaal.mp4`](output/ai-ko-5-sawaal.mp4)
+**Watch a finished reel:** [`output/ai-ko-5-sawaal.mp4`](output/ai-ko-5-sawaal.mp4)  
+**Live on Instagram:** https://www.instagram.com/anuj_bajaj17/reel/DhATvtGhohZ/ (this first one was uploaded through the browser; `--post` uses Meta's API once a token is set)
 
 ## The page
 
