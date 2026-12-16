@@ -1,6 +1,5 @@
-"""Publishes a finished MP4 as an Instagram Reel through Meta's official API (Instagram Login, no Facebook Page needed).
+"""Publishes a finished local MP4 as an Instagram Reel through Meta's official API (Unified Login, no Facebook Page needed).
 
-Instagram fetches the video from a public link, so the file is first pushed to this repo on GitHub.
 Needs a Business/Creator account and INSTAGRAM_ACCESS_TOKEN in .env.
 
     python -m autopilot.instagram --check                          checks the login, posts nothing
@@ -8,9 +7,6 @@ Needs a Business/Creator account and INSTAGRAM_ACCESS_TOKEN in .env.
     python -m autopilot.instagram output/<slug>.mp4                posts a finished reel with output/<slug>.caption.txt
 """
 import json
-import os
-import re
-import subprocess
 import sys
 import time
 import urllib.error
@@ -18,10 +14,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from .common import CONFIG, ROOT, env, history, log, replace_env, save_history
+from .common import CONFIG, env, history, log, save_history
 
 VERSION = CONFIG["instagram"]["apiVersion"]
-GRAPH = f"https://graph.instagram.com/{VERSION}"
+GRAPH = f"https://graph.facebook.com/{VERSION}"
 
 
 def connected():
@@ -36,21 +32,8 @@ def get_token():
     return token
 
 
-def renew(token):
-    """A token lives 60 days. Every posting run asks for a fresh one, so it never runs out while the schedule is on."""
-    try:
-        new = call("GET", "https://graph.instagram.com/refresh_access_token", token, {"grant_type": "ig_refresh_token", "access_token": token})
-    except (SystemExit, OSError, ValueError) as err:  # for example: the token is less than a day old
-        log(f"key not renewed this time, using the current one ({str(err)[:200]})")
-        return token
-    if new["access_token"] != token:
-        replace_env("INSTAGRAM_ACCESS_TOKEN", new["access_token"])
-    log(f"key renewed for {new.get('expires_in', 0) // 86400} days")
-    return new["access_token"]
-
-
 def call(method, url, token, params=None, data=None, headers=None):
-    """The token travels in a header (only the renewal call needs it in the URL) and is removed from error messages."""
+    """The token travels in a header, never in the URL, and is removed from error messages."""
     if params and method == "GET":
         url += "?" + urllib.parse.urlencode(params)
     elif params:
@@ -67,50 +50,26 @@ def call(method, url, token, params=None, data=None, headers=None):
 
 def check():
     token = get_token()
-    me = call("GET", f"{GRAPH}/me", token, {"fields": "user_id,username"})
-    if me["username"] != CONFIG["handle"].lstrip("@"):
-        raise SystemExit(f"This login is for @{me['username']}, but config.json says {CONFIG['handle']}. Stopped.")
-    return me["user_id"], token
-
-
-def git(*args):
-    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
-                       env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"})
-    if r.returncode:
-        raise SystemExit(f"git {args[0]} failed, so the video has no public link: {(r.stderr or r.stdout).strip()[:400]}")
-    return r.stdout.strip()
-
-
-def public_link(video):
-    """Puts this one file on GitHub and returns a link Instagram can fetch. Other local changes are left alone."""
-    path = video.resolve().relative_to(ROOT).as_posix()
-    git("add", "--", path)
-    if git("status", "--porcelain", "--", path):
-        git("commit", "-m", f"Add reel {video.stem}", "--", path)
-    git("push", "origin", "HEAD")
-    repo = re.search(r"github\.com[:/](.+?)(?:\.git)?$", git("remote", "get-url", "origin")).group(1)
-    url = f"https://raw.githubusercontent.com/{repo}/{git('rev-parse', 'HEAD')}/{path}"
-    for _ in range(12):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
-                if int(r.headers["Content-Length"]) == video.stat().st_size:
-                    return url
-        except OSError:
-            pass
-        time.sleep(5)
-    raise SystemExit(f"The video is not reachable at {url}. Is the GitHub repo public?")
+    accounts = call("GET", f"{GRAPH}/me/assigned_instagram_accounts", token, {"fields": "id,username"})["data"]
+    handle = CONFIG["handle"].lstrip("@")
+    user = next((a["id"] for a in accounts if a.get("username") == handle), None)
+    if not user:
+        raise SystemExit(f"This key is for {[a.get('username') for a in accounts]}, but config.json says {CONFIG['handle']}. Stopped.")
+    return user, token
 
 
 def prepare(video, caption, cover_at):
     """Everything up to the publish button: returns the user, token and the id of the processed video."""
     user, token = check()
-    token = renew(token)
     box = call("POST", f"{GRAPH}/{user}/media", token, {
-        "media_type": "REELS", "video_url": public_link(video), "caption": caption,
+        "media_type": "REELS", "upload_type": "resumable", "caption": caption,
         "share_to_feed": str(CONFIG["instagram"]["shareToFeed"]).lower(),
         "thumb_offset": str(int(cover_at * 1000)),  # cover = the finished hook; the very first frame is still empty
         "is_ai_generated": "true",  # the voice and script are AI, so the post carries Instagram's AI label
     })
+    data = video.read_bytes()
+    call("POST", f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{box['id']}", token, data=data,
+         headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data)), "Content-Type": "application/octet-stream"})
     for _ in range(40):
         status = call("GET", f"{GRAPH}/{box['id']}", token, {"fields": "status_code,status"})
         if status["status_code"] == "FINISHED":

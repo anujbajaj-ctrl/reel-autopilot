@@ -31,19 +31,6 @@ def env(key):
     return os.environ.get(key) or _ENV.get(key)
 
 
-def replace_env(key, value):
-    """Updates one line of .env (a renewed key) and keeps the rest as it is."""
-    path = ROOT / ".env"
-    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-    kept = [f"{key}={value}" if line.partition("=")[0].strip() == key else line for line in lines]
-    if f"{key}={value}" not in kept:
-        kept.append(f"{key}={value}")
-    tmp = path.with_name(".env.tmp")
-    tmp.write_text("\n".join(kept) + "\n", encoding="utf-8")
-    tmp.replace(path)
-    _ENV[key] = value
-
-
 def log(message):
     print(f"[reel-autopilot] {message}", flush=True)
 

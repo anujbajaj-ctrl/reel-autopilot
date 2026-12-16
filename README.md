@@ -64,12 +64,10 @@ powershell -ExecutionPolicy Bypass -File schedule.ps1 -Remove  stop
 
 Needed once, only for `--post`:
 
-1. The Instagram account must be Business or Creator and public. No Facebook Page is needed.
-2. At [developers.facebook.com](https://developers.facebook.com/apps) create an app with the Instagram use case, choose **API setup with Instagram login** and add your account under App roles as an Instagram tester.
-3. Click **Generate token** next to your account and put it in `.env` as `INSTAGRAM_ACCESS_TOKEN`. It lasts 60 days; every posting run renews it.
-4. Run `python -m autopilot.instagram --check`. It posts nothing. `--test output/<slug>.mp4` also uploads and processes a video without publishing it.
-
-Instagram fetches the video from a public link, so the tool first pushes the MP4 to this repo. Your fork must be public and `git push` must work without a prompt.
+1. The Instagram account must be Business or Creator. No Facebook Page is needed.
+2. At [developers.facebook.com](https://developers.facebook.com/apps) create an app with the use case **Manage messaging & content on Instagram** and connect it to a business portfolio.
+3. Open the use case, **API setup with Unified login**, **Generate access tokens**: add your account as an Instagram tester, accept the invite on Instagram, then click **Generate token**.
+4. Put the token in `.env` as `INSTAGRAM_ACCESS_TOKEN` and run `python -m autopilot.instagram --check`. It posts nothing. `--test output/<slug>.mp4` also uploads and processes a video without publishing it.
 
 ## Limits
 
