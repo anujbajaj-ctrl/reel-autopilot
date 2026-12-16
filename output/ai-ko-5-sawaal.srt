@@ -1,0 +1,31 @@
+1
+00:00:00,067 --> 00:00:03,100
+AI bekaar answer deta hai? Galti AI ki nahi hai.
+
+2
+00:00:03,267 --> 00:00:06,267
+Tum bas itna likhte ho: mere business ka caption likho.
+
+3
+00:00:06,433 --> 00:00:09,967
+Par AI ko na product pata hai, na customer, toh woh guess karta hai.
+
+4
+00:00:10,133 --> 00:00:13,600
+Fix simple hai. Prompt ke end mein ye ek line jodo.
+
+5
+00:00:13,767 --> 00:00:16,600
+Answer dene se pehle, mujhse 5 sawaal pucho.
+
+6
+00:00:16,767 --> 00:00:19,900
+Ab AI pehle tumhara interview lega, phir likhega.
+
+7
+00:00:20,067 --> 00:00:22,400
+Matlab magic prompt nahi, sahi context chahiye.
+
+8
+00:00:22,567 --> 00:00:25,433
+Save karo, aur follow karo.

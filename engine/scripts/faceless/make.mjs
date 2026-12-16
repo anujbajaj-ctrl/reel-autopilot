@@ -22,8 +22,8 @@ if (!slug) {
   console.error("Usage: node scripts/faceless/make.mjs <slug> [--stills] [--no-render]");
   process.exit(1);
 }
-if (process.arch !== "x64") {
-  console.error(`Needs the x64 Node (got ${process.arch}). In PowerShell run: . .\\scripts\\use-x64.ps1`);
+if (process.platform === "win32" && process.arch !== "x64") {
+  console.error(`Remotion needs an x64 Node on Windows (got ${process.arch}). Set NODE_X64 in .env to the full path of an x64 node.exe.`);
   process.exit(1);
 }
 
@@ -287,7 +287,7 @@ fs.writeFileSync(path.join(BUILD, "sound-plan.json"), JSON.stringify(plan, null,
 
 // ------------------------------------------------------------------ 5. mix (dialogue + original music + SFX)
 const mixArgs = [path.join(ROOT, "scripts", "faceless", "sound.py"), path.join(BUILD, "sound-plan.json"), voDur ? path.join(BUILD, "vo48.wav") : "-", path.join(PUB, "mix.wav"), path.join(BUILD, "mix-no-music.wav")];
-const py = run("python", mixArgs);
+const py = run(process.env.PYTHON ?? "python", mixArgs);
 log(py.stdout.trim());
 timeline.audio = `faceless/${slug}/mix.wav`;
 fs.writeFileSync(path.join(PUB, "timeline.json"), JSON.stringify(timeline, null, 1));

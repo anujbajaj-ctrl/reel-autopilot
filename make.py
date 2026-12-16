@@ -60,7 +60,7 @@ def run_engine(script, stills):
     spec["voice"] = {**CONFIG["voice"], "pronounce": {**CONFIG.get("pronounce", {}), **script.get("say", {})}}
     (proj / "script.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     node = find_node()
-    child = {**os.environ, "PATH": str(Path(node).parent) + os.pathsep + os.environ["PATH"], "PYTHONIOENCODING": "utf-8"}
+    child = {**os.environ, "PATH": str(Path(node).parent) + os.pathsep + os.environ["PATH"], "PYTHONIOENCODING": "utf-8", "PYTHON": sys.executable}
     if env("ELEVENLABS_API_KEY"):
         child["ELEVENLABS_API_KEY"] = env("ELEVENLABS_API_KEY")
     cmd = [node, "scripts/faceless/make.mjs", slug] + (["--stills"] if stills else [])
