@@ -58,6 +58,7 @@ def publish_reel(video, caption):
     box = call("POST", f"{GRAPH}/{user}/media", token, {
         "media_type": "REELS", "upload_type": "resumable", "caption": caption,
         "share_to_feed": str(CONFIG["instagram"]["shareToFeed"]).lower(),
+        "thumb_offset": "2300",  # cover = the finished hook; the very first frame is still empty
         "is_ai_generated": "true",  # the voice and script are AI, so the post carries Instagram's AI label
     })
     data = video.read_bytes()

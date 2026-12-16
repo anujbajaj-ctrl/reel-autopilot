@@ -136,6 +136,7 @@ def main():
     shutil.copy2(ENGINE / "out" / "faceless" / f"{slug}.mp4", video)
     shutil.copy2(ENGINE / "out" / "faceless" / f"{slug}.srt", OUTPUT / f"{slug}.srt")
     (OUTPUT / f"{slug}.caption.txt").write_text(script["caption"] + "\n", encoding="utf-8")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "2.3", "-i", str(video), "-frames:v", "1", "-q:v", "2", str(OUTPUT / f"{slug}.cover.jpg")], check=True)
     problems, seconds = check_video(video)
     if problems:
         save_history(topic=topic, slug=slug, status="failed checks", problems=problems)
