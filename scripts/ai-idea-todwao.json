@@ -1,0 +1,275 @@
+{
+  "slug": "ai-idea-todwao",
+  "title": "AI se apna idea todwao",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "AI se apna idea todwao: \"is idea ki 3 sabse badi kamiyan batao\"",
+  "loop": {
+    "promise": "ek line jo AI se sach bulwati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Tumhara idea <kamzor> ho sakta hai. AI [batayega] nahi.",
+      "card": {
+        "type": "board",
+        "label": "AI ka jawab",
+        "title": "Great idea!",
+        "value": "10/10",
+        "items": [
+          {
+            "text": "Asli kamiyan?",
+            "label": "Chhupi hui",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "SACH NIKALO",
+        "tone": "brand",
+        "at": 8
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Poocho idea kaisa hai, AI bolega: <amazing>, zaroor karo.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Mera idea kaisa hai?",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "Amazing idea! Zaroor karo.",
+            "tone": "red",
+            "at": 7
+          }
+        ],
+        "pills": [
+          {
+            "text": "Sirf tareef",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Ek [line] aage hai, jo AI se sach bulwati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Wajah",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Asli jawab",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "AI aksar tumhari [haan mein haan] milata hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Tumhara sawaal",
+            "icon": "question",
+            "at": 2
+          },
+          {
+            "text": "Haan mein haan",
+            "icon": "check",
+            "at": 4
+          },
+          {
+            "text": "Kamiyan chhupi",
+            "icon": "search",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin ek line se AI [critic] ban jaata hai.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Normal AI",
+          "text": "Sirf tareef karta hai"
+        },
+        "b": {
+          "label": "Critic AI",
+          "text": "Kamiyan pakadta hai"
+        },
+        "bAt": 6,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye line copy karo: [3 sabse badi kamiyan] batao.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is idea ki 3 sabse badi kamiyan batao. Seedha bolo, tareef mat karo.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab AI [asli risk] dikhata hai, tareef nahi.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Is idea ki 3 sabse badi kamiyan batao.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "1. Customer clear nahi 2. Kharcha zyada 3. Competition",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Asli risk",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 4
+          },
+          {
+            "text": "No tareef",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Launch se [pehle] kamiyan pakdo, baad mein nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Kamiyan pakdo",
+            "icon": "search",
+            "at": 3
+          },
+          {
+            "text": "Idea fix karo",
+            "icon": "pencil",
+            "at": 5
+          },
+          {
+            "text": "Phir launch",
+            "icon": "bolt",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle idea pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "tumhara": "तुम्हारा",
+    "kamzor": "कमज़ोर",
+    "ho": "हो",
+    "sakta": "सकता",
+    "hai": "है",
+    "batayega": "बताएगा",
+    "nahi": "नहीं",
+    "poocho": "पूछो",
+    "kaisa": "कैसा",
+    "bolega": "बोलेगा",
+    "zaroor": "ज़रूर",
+    "karo": "करो",
+    "ek": "एक",
+    "aage": "आगे",
+    "jo": "जो",
+    "se": "से",
+    "sach": "सच",
+    "bulwati": "बुलवाती",
+    "aksar": "अक्सर",
+    "tumhari": "तुम्हारी",
+    "haan": "हाँ",
+    "mein": "में",
+    "milata": "मिलाता",
+    "lekin": "लेकिन",
+    "ban": "बन",
+    "jaata": "जाता",
+    "ye": "ये",
+    "3": "तीन",
+    "sabse": "सबसे",
+    "badi": "बड़ी",
+    "kamiyan": "कमियाँ",
+    "batao": "बताओ",
+    "ab": "अब",
+    "asli": "असली",
+    "dikhata": "दिखाता",
+    "tareef": "तारीफ़",
+    "pehle": "पहले",
+    "pakdo": "पकड़ो",
+    "baad": "बाद",
+    "aur": "और"
+  },
+  "caption": "AI har idea ko \"amazing\" bolta hai? Ye ek line usse sach bulwati hai 👇\n\n\"Is idea ki 3 sabse badi kamiyan batao. Seedha bolo, tareef mat karo.\"\n\nLaunch se pehle kamiyan pakdo, baad mein nahi. ChatGPT, Claude, Gemini, sab mein chalta hai.\n\nSave karo, agle idea pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiprompts #chatgpttips #startupideas"
+}

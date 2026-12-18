@@ -10,7 +10,7 @@
     "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
     "voiceName": "Liam - Energetic, Social Media Creator (premade: works on the free plan)",
     "model": "eleven_multilingual_v2",
-    "settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.08 }
+    "settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.15 }
   },
   "pronounce": { "AI": "A.I." },
   "instagram": { "apiVersion": "v27.0", "shareToFeed": true }

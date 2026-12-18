@@ -167,6 +167,28 @@ if (useEleven) {
 }
 log(timingNote);
 
+// Pace: the voice leaves ~0.5-1 s of air after each sentence. Keep at most spec.maxPause (default 0.18 s) of every
+// pause and shift the word times to match, so scenes follow each other at speaking speed. "maxPause": 0 turns it off.
+if (voDur && spec.maxPause !== 0) {
+  const keep = spec.maxPause ?? 0.18;
+  const wav48 = path.join(BUILD, "vo48.wav");
+  const det = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", wav48, "-af", "silencedetect=noise=-38dB:d=0.25", "-f", "null", "-"], { encoding: "utf8" }).stderr;
+  const starts = [...det.matchAll(/silence_start: ([\d.]+)/g)].map((m) => +m[1]);
+  const ends = [...det.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]);
+  const cuts = starts.map((s, i) => [s + keep / 2, (ends[i] ?? voDur) - keep / 2]).filter(([a, b]) => b - a > 0.04);
+  if (cuts.length) {
+    const tight = path.join(BUILD, "vo48-tight.wav");
+    const expr = cuts.map(([a, b]) => `between(t,${a.toFixed(3)},${b.toFixed(3)})`).join("+");
+    run("ffmpeg", ["-y", "-v", "error", "-i", wav48, "-af", `aselect='not(${expr})',asetpts=N/SR/TB`, "-c:a", "pcm_s16le", tight]);
+    fs.renameSync(tight, wav48);
+    const shift = (t) => cuts.reduce((d, [a, b]) => d + (t >= b ? b - a : t > a ? t - a : 0), 0);
+    for (const w of spokenList) w.t -= shift(w.t);
+    const before = voDur;
+    voDur = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav48]).stdout.trim());
+    log(`pauses tightened: ${cuts.length} cut, ${before.toFixed(2)} s -> ${voDur.toFixed(2)} s`);
+  }
+}
+
 // ------------------------------------------------------------------ 3. frames
 const LEAD = 2; // text lands a hair before the voice
 for (const s of scenes) {

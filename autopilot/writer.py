@@ -25,14 +25,23 @@ Niche: {niche}. Audience: {audience}.
 
 TOPIC: {topic}
 
-Return ONE JSON object and nothing else (no markdown fence). Follow the structure of this finished example exactly:
+Return ONE JSON object and nothing else (no markdown fence). Follow the structure and pacing of this finished example exactly (new topic, new words):
 {example}
 
-Story rules
-- One idea only. 8 scenes, 60-95 spoken words in total, one or two short sentences per scene, Roman Hinglish.
-- Scene "hook": the strongest claim or question, understandable in 2 seconds, no greeting. Card "board" with exactly 1 item, plus a "stamp" with the promise.
-- Then: the pain, why it happens, the fix, exactly what to copy or do, what changes, and a one-line payoff ("Matlab ...").
-- Last scene has id "end", text "Save karo, aur follow karo." and the same "end" block as the example.
+Retention rules (most important: people must watch to the last second)
+- 8-9 scenes, 50-75 spoken words in total (about 22 seconds), Roman Hinglish, one idea only.
+- Every scene at most 10 spoken words (about 3 seconds). Every scene adds NEW information; never repeat the hook or an earlier line.
+- Scene "hook" (at most 9 words): name the pain or a surprising claim that is easy to get in 2 seconds, no greeting.
+  It must NOT give away the fix: the viewer has to stay to get it. Card "board" with exactly 1 item, plus a "stamp" that teases (not the answer).
+- Scene 2 or 3 opens a loop: promise something specific that only comes later (the line to copy, the result). Put it in
+  "loop": {{"promise": "...", "payoffId": "<id of the scene that pays it off>"}}, and pay it off in that scene.
+- Show, don't lecture: at most one short "why" scene, and the fix starts by about the 10th second.
+- Halfway, one re-hook line that raises the stakes or turns the story (vary the words, for example "Lekin ...", "Ab dekho ...").
+- The strongest proof (the before/after result) comes near the end, not early. The "payoff" scene is a new takeaway, not a summary.
+- Something on screen changes every 1-2 seconds: every card except "copy" has at least 2 timed reveals ("at", "bAt", "winAt"),
+  and the last reveal comes at least one word before the scene ends (scenes cut right after the last word).
+- No filler openers ("Matlab", "Bas", "Toh", "So", "Dekho", "Fix simple hai", "Chalo"). Short, punchy, spoken words.
+- Last scene has id "end", text "Save karo, aur [follow] karo." and the same "end" block as the example.
 - The viewer must leave with something they can copy or do today.
 
 Truth rules (important)
@@ -123,8 +132,16 @@ def problems(s):
     if not 7 <= len(scenes) <= 11:
         out.append(f"{len(scenes)} scenes, need 7-11")
     total = sum(len(words(x.get("text", ""))) for x in scenes)
-    if not 50 <= total <= 105:
-        out.append(f"{total} spoken words, need 50-105")
+    clean = s.get("style") != "studio"  # scripts in the older look were checked by the older rules
+    low, high = (45, 80) if clean else (50, 105)
+    if not low <= total <= high:
+        out.append(f"{total} spoken words, need {low}-{high}")
+    if clean:
+        loop = s.get("loop") or {}
+        ids = [x.get("id") for x in scenes]
+        pay = loop.get("payoffId")
+        if not loop.get("promise") or pay not in ids or ids.index(pay) < 3 or ids.index(pay) >= len(ids) - 1:
+            out.append('needs "loop": {"promise", "payoffId"} with the payoff in a later scene (not the end)')
     if scenes and (scenes[0].get("id") != "hook" or not scenes[0].get("card")):
         out.append('the first scene must have id "hook" and a card')
     if scenes and s.get("style") != "studio":  # these two scenes carry the presenter, who must be in every reel
@@ -141,8 +158,20 @@ def problems(s):
     step = 0
     for x in scenes:
         name, n = x.get("id"), len(words(x.get("text", "")))
-        if not 3 <= n <= 18:
-            out.append(f"{name}: {n} words, need 3-18")
+        most = 10 if s.get("style") != "studio" else 18
+        if name == "hook" and s.get("style") != "studio":
+            most = 9
+        if not 3 <= n <= most:
+            out.append(f"{name}: {n} words, need 3-{most}")
+        if s.get("style") != "studio" and re.match(r"\W*(matlab|bas|toh|so|dekho|chalo|fix simple)\b", x.get("text", ""), re.I):
+            out.append(f"{name}: starts with a filler word")
+        card = x.get("card") or {}
+        reveals = sum(1 for k, v in walk(card) if re.fullmatch(r"at|[a-z]+At", k)) + bool(x.get("stamp"))
+        last = max([v for k, v in walk(card) if re.fullmatch(r"at|[a-z]+At", k) and isinstance(v, int)] or [0])
+        if s.get("style") != "studio" and card and name != "hook" and last >= n > 3:
+            out.append(f"{name}: the last reveal is on the last word; put it at word {n - 1} or earlier so it is seen before the cut")
+        if s.get("style") != "studio" and card and card.get("type") != "copy" and reveals < 2:
+            out.append(f"{name}: the card needs at least 2 timed reveals so the screen keeps changing")
         if s.get("style") == "studio":  # scripts in the older look were checked when they were made
             continue
         if x.get("card"):
@@ -183,7 +212,7 @@ def ask_claude(prompt):
 
 
 def write(topic):
-    example = (ROOT / "scripts" / "ai-ko-ek-example.json").read_text(encoding="utf-8")
+    example = (ROOT / "scripts" / "ai-idea-todwao.json").read_text(encoding="utf-8")
     limits = "; ".join(f"{kind}: " + ", ".join(f"{k} {v}" for k, v in slots.items()) for kind, slots in CARDS.items())
     prompt = PROMPT.format(topic=topic, example=example, icons=", ".join(ICONS), limits=limits, **{k: CONFIG[k] for k in ("handle", "niche", "audience")})
     found = []
@@ -195,6 +224,6 @@ def write(topic):
         except ValueError as err:
             script, found = None, [f"the reply was not valid JSON ({err})"]
         if not found:
-            return {**script, "topic": topic, "style": "clean", "endHoldSeconds": 2.8, "handle": CONFIG["handle"], "language": "hi"}
+            return {**script, "topic": topic, "style": "clean", "endHoldSeconds": 1.8, "handle": CONFIG["handle"], "language": "hi"}
         log(f"script attempt {attempt + 1}: {'; '.join(found)}")
     raise SystemExit("Claude did not produce a usable script after 2 tries. Nothing was rendered or posted.")
