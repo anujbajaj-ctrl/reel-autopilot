@@ -61,23 +61,31 @@ def check():
 def prepare(video, caption, cover_at):
     """Everything up to the publish button: returns the user, token and the id of the processed video."""
     user, token = check()
-    box = call("POST", f"{GRAPH}/{user}/media", token, {
-        "media_type": "REELS", "upload_type": "resumable", "caption": caption,
-        "share_to_feed": str(CONFIG["instagram"]["shareToFeed"]).lower(),
-        "thumb_offset": str(int(cover_at * 1000)),  # cover = the finished hook; the very first frame is still empty
-        "is_ai_generated": "true",  # the voice and script are AI, so the post carries Instagram's AI label
-    })
     data = video.read_bytes()
-    call("POST", f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{box['id']}", token, data=data,
-         headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data)), "Content-Type": "application/octet-stream"})
-    for _ in range(40):
-        status = call("GET", f"{GRAPH}/{box['id']}", token, {"fields": "status_code,status"})
-        if status["status_code"] == "FINISHED":
-            return user, token, box["id"]
-        if status["status_code"] in ("ERROR", "EXPIRED"):
-            raise SystemExit(f"Instagram could not process the video: {status.get('status')}")
-        time.sleep(15)
-    raise SystemExit("Instagram was still processing after 10 minutes. Nothing was published.")
+    for attempt in range(1, 5):  # nothing is live before media_publish, so a failed upload is safe to redo
+        try:
+            box = call("POST", f"{GRAPH}/{user}/media", token, {
+                "media_type": "REELS", "upload_type": "resumable", "caption": caption,
+                "share_to_feed": str(CONFIG["instagram"]["shareToFeed"]).lower(),
+                "thumb_offset": str(int(cover_at * 1000)),  # cover = the finished hook; the very first frame is still empty
+                "is_ai_generated": "true",  # the voice and script are AI, so the post carries Instagram's AI label
+            })
+            # Instagram's upload server now and then answers "ProcessingFailedError" and takes the same file a minute later
+            call("POST", f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{box['id']}", token, data=data,
+                 headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data)), "Content-Type": "application/octet-stream"})
+            for _ in range(40):
+                status = call("GET", f"{GRAPH}/{box['id']}", token, {"fields": "status_code,status"})
+                if status["status_code"] == "FINISHED":
+                    return user, token, box["id"]
+                if status["status_code"] in ("ERROR", "EXPIRED"):
+                    raise SystemExit(f"Instagram could not process the video: {status.get('status')}")
+                time.sleep(15)
+            raise SystemExit("Instagram was still processing after 10 minutes.")
+        except (SystemExit, OSError, ValueError) as err:
+            if attempt == 4:
+                raise SystemExit(f"Upload failed 4 times, nothing was published. Last answer: {err}")
+            log(f"upload try {attempt} failed ({str(err)[:160]}); trying again in a minute")
+            time.sleep(60)
 
 
 def publish_reel(video, caption, cover_at=2.3):

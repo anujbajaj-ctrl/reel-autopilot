@@ -13,6 +13,7 @@ import json
 import os
 import platform
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -21,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from autopilot import instagram, writer  # noqa: E402
-from autopilot.common import CONFIG, env, log, save_history, used_topics, waiting  # noqa: E402
+from autopilot.common import CONFIG, env, history, log, save_history, used_topics, waiting  # noqa: E402
 
 ENGINE = ROOT / "engine"
 OUTPUT = ROOT / "output"
@@ -120,6 +121,26 @@ def post(topic, slug, cover_at):
     return link
 
 
+def wait_for_internet(minutes=15):
+    """After sleep, Windows starts the task before Wi-Fi is back. Wait for it instead of failing."""
+    for i in range(minutes * 4):
+        try:
+            socket.getaddrinfo("graph.facebook.com", 443)
+            return
+        except OSError:
+            if i == 0:
+                log("no internet yet, waiting for it")
+            time.sleep(15)
+    raise SystemExit(f"No internet after {minutes} minutes. The next hourly retry will try again.")
+
+
+def done_today(post):
+    """The schedule retries every hour; once today's reel is posted (or made, without --post) the later runs stop."""
+    today = time.strftime("%Y-%m-%d")
+    wanted = ("posted",) if post else ("ready", "posted")
+    return any(r["at"].startswith(today) and r["status"] in wanted for r in history())
+
+
 def main():
     ap = argparse.ArgumentParser(description="Topic in, finished Instagram Reel out.")
     ap.add_argument("topic", nargs="?", help='what the reel is about, e.g. "why AI gives boring answers"')
@@ -130,6 +151,12 @@ def main():
     args = ap.parse_args()
     start = time.time()
     keep_awake()
+
+    if args.next:
+        if done_today(args.post):
+            log("today's reel is already done; nothing to do")
+            return
+        wait_for_internet()
 
     if args.next and args.post:
         row = waiting()
