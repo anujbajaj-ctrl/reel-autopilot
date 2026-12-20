@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:02,100
+AI ka pehla jawab hi copy-paste kar dete ho?
+
+2
+00:00:02,133 --> 00:00:03,900
+Pehla jawab theek hai, par best nahi hota.
+
+3
+00:00:04,067 --> 00:00:06,367
+Aage ek sawaal hai, jo jawab ko upgrade karta.
+
+4
+00:00:06,533 --> 00:00:08,967
+AI khud apni kami nahi batata, jab tak poocho nahi.
+
+5
+00:00:09,033 --> 00:00:11,667
+Lekin ek sawaal poocho, wahi AI khud galti pakdega.
+
+6
+00:00:11,833 --> 00:00:14,000
+Ye sawaal copy karo, har pehle jawab ke baad.
+
+7
+00:00:14,133 --> 00:00:16,600
+Ab AI pehle kami batata hai, phir behtar version.
+
+8
+00:00:16,767 --> 00:00:18,800
+Pehla jawab draft hai, final tum banate ho.
+
+9
+00:00:18,867 --> 00:00:21,633
+Save karo, aur follow karo.

@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:01,900
+AI ne galat fact bola, aur tumne maan liya?
+
+2
+00:00:02,067 --> 00:00:04,333
+AI kabhi kabhi confident hoke bhi galat hota hai.
+
+3
+00:00:04,367 --> 00:00:06,500
+Aage ek line hai, jo har jawab check karwati hai.
+
+4
+00:00:06,533 --> 00:00:08,867
+AI agla shabd guess karta hai, fact check nahi.
+
+5
+00:00:08,967 --> 00:00:10,800
+Lekin source maango, phir tum khud check karo.
+
+6
+00:00:10,933 --> 00:00:13,000
+Ye line copy karo, har zaroori jawab ke baad.
+
+7
+00:00:13,033 --> 00:00:15,033
+Ab link kholo, aur khud dekho sach kya hai.
+
+8
+00:00:15,033 --> 00:00:16,967
+Link khule nahi? Toh jawab pe bharosa mat karo.
+
+9
+00:00:17,100 --> 00:00:19,933
+Save karo, aur follow karo.

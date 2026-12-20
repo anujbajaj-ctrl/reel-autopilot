@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:02,100
+Tumhari writing pe AI sirf tareef karta hai?
+
+2
+00:00:02,067 --> 00:00:04,267
+Poocho kaisa hai, jawab aata hai: bahut badhiya.
+
+3
+00:00:04,433 --> 00:00:07,033
+Aage ek line hai, jo AI ko strict banati hai.
+
+4
+00:00:07,067 --> 00:00:09,733
+Bina role ke AI polite assistant banke jawab deta hai.
+
+5
+00:00:09,733 --> 00:00:12,367
+Lekin role do, toh wahi AI galtiyan pakadta hai.
+
+6
+00:00:12,400 --> 00:00:14,267
+Ye line copy karo, apne draft se pehle.
+
+7
+00:00:14,400 --> 00:00:16,633
+Ab feedback kaam ka: kya kaato, kya badlo.
+
+8
+00:00:16,800 --> 00:00:18,833
+Post se pehle AI editor se galtiyan pakdwao.
+
+9
+00:00:19,000 --> 00:00:21,767
+Save karo, aur follow karo.

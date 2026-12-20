@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:02,333
+Lambe PDF ki summary padhke bhi bhool jaate ho?
+
+2
+00:00:02,400 --> 00:00:04,433
+Summary mein tumhara asli sawaal gayab hota hai.
+
+3
+00:00:04,433 --> 00:00:06,567
+Aage ek line hai: PDF se seedha jawab.
+
+4
+00:00:06,733 --> 00:00:08,567
+Summary sabke liye ek jaisi hoti hai.
+
+5
+00:00:08,567 --> 00:00:10,767
+Lekin sawaal poochho, PDF seedha tumse baat karega.
+
+6
+00:00:10,933 --> 00:00:12,733
+Ye line copy karo, PDF ke saath bhejo.
+
+7
+00:00:12,900 --> 00:00:15,000
+Ab jawab tumhare kaam ka, page number ke saath.
+
+8
+00:00:15,067 --> 00:00:17,133
+Kholne se pehle sawaal likho, phir AI se poochho.
+
+9
+00:00:17,300 --> 00:00:20,100
+Save karo, aur follow karo.

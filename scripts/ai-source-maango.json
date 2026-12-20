@@ -1,0 +1,277 @@
+{
+  "slug": "ai-source-maango",
+  "title": "AI se source maango",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "AI ka answer check kaise karein: source maango",
+  "loop": {
+    "promise": "ek line jo har jawab check karwati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "AI ne <galat> fact bola, aur tumne maan liya?",
+      "card": {
+        "type": "board",
+        "label": "AI ka jawab",
+        "title": "Pakka fact",
+        "value": "SURE",
+        "items": [
+          {
+            "text": "Sach hai?",
+            "label": "Pata nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 6
+          }
+        ]
+      },
+      "stamp": {
+        "text": "CHECK KARO",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "AI kabhi kabhi [confident] hoke bhi <galat> hota hai.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Ye rule kab aaya?",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Pakka 2019 mein aaya.",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Bina proof",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo har jawab check karwati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Kyun hota hai",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Check ka tarika",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "AI agla shabd [guess] karta hai, fact check nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Agla shabd",
+            "icon": "spark",
+            "at": 3
+          },
+          {
+            "text": "Guess",
+            "icon": "question",
+            "at": 5
+          },
+          {
+            "text": "Check nahi",
+            "icon": "search",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin source maango, phir tum [khud] check karo.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Sirf jawab",
+          "text": "Maano ya na maano"
+        },
+        "b": {
+          "label": "Jawab + source",
+          "text": "Khud check kar sakte ho"
+        },
+        "bAt": 3,
+        "winAt": 6
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, har zaroori jawab ke baad.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is jawab ka source do, link ke saath. Jo pakka nahi, use 'pakka nahi' likho.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab link [kholo], aur khud dekho sach kya hai.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Is jawab ka source do, link ke saath.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Source: official site ka link. Ye part pakka nahi.",
+            "tone": "green",
+            "at": 3
+          }
+        ],
+        "pills": [
+          {
+            "text": "Link mila",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 4
+          },
+          {
+            "text": "Khud check",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Link khule nahi? Toh jawab pe <bharosa> mat karo.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Source maango",
+            "icon": "search",
+            "at": 2
+          },
+          {
+            "text": "Link kholo",
+            "icon": "check",
+            "at": 4
+          },
+          {
+            "text": "Na khule? Mat maano",
+            "icon": "question",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle fact pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ne": "ने",
+    "galat": "ग़लत",
+    "bola": "बोला",
+    "aur": "और",
+    "tumne": "तुमने",
+    "maan": "मान",
+    "liya": "लिया",
+    "kabhi": "कभी",
+    "hoke": "होके",
+    "bhi": "भी",
+    "hota": "होता",
+    "hai": "है",
+    "aage": "आगे",
+    "ek": "एक",
+    "jo": "जो",
+    "har": "हर",
+    "jawab": "जवाब",
+    "karwati": "करवाती",
+    "agla": "अगला",
+    "shabd": "शब्द",
+    "karta": "करता",
+    "nahi": "नहीं",
+    "lekin": "लेकिन",
+    "maango": "माँगो",
+    "phir": "फिर",
+    "tum": "तुम",
+    "khud": "ख़ुद",
+    "karo": "करो",
+    "ye": "ये",
+    "zaroori": "ज़रूरी",
+    "ke": "के",
+    "baad": "बाद",
+    "ab": "अब",
+    "kholo": "खोलो",
+    "dekho": "देखो",
+    "sach": "सच",
+    "kya": "क्या",
+    "khule": "खुले",
+    "toh": "तो",
+    "pe": "पे",
+    "bharosa": "भरोसा",
+    "mat": "मत"
+  },
+  "caption": "AI ka har jawab sach nahi hota. Ye ek line se khud check karo 👇\n\n\"Is jawab ka source do, link ke saath. Jo pakka nahi, use 'pakka nahi' likho.\"\n\nPhir link kholo. Link na khule, toh us jawab pe bharosa mat karo.\n\nSave karo, agle fact check pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiprompts #chatgpttips #factcheck"
+}

@@ -1,0 +1,278 @@
+{
+  "slug": "nayi-chat-nayi-baat",
+  "title": "Naya topic, nayi chat",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Ek hi chat mein sab mat pucho: naya topic, nayi chat",
+  "loop": {
+    "promise": "ek rule aur nayi chat ki pehli line",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "AI naye sawaal mein <purani> baatein ghusa deta hai?",
+      "card": {
+        "type": "board",
+        "label": "Ek hi chat",
+        "title": "Sab ek jagah",
+        "value": "MIX",
+        "items": [
+          {
+            "text": "Kaunsa topic?",
+            "label": "Confused",
+            "icon": "question",
+            "tone": "red",
+            "at": 6
+          }
+        ]
+      },
+      "stamp": {
+        "text": "EK RULE",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Resume ke baad diet poocha, jawab mein <resume> aa gaya.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Ab ek diet plan do.",
+            "at": 4
+          },
+          {
+            "from": "ai",
+            "text": "(example) Diet plan, tumhare resume ke hisaab se...",
+            "tone": "red",
+            "at": 8
+          }
+        ],
+        "pills": [
+          {
+            "text": "Mix ho gaya",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [rule] hai, jo har jawab saaf rakhta hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Gadbad kyun",
+            "at": 2
+          },
+          {
+            "text": "Ek rule",
+            "at": 4
+          },
+          {
+            "text": "Starter line",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "AI poori chat [yaad] rakhke jawab banata hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Poori chat",
+            "icon": "chat",
+            "at": 3
+          },
+          {
+            "text": "Sab yaad",
+            "icon": "repeat",
+            "at": 4
+          },
+          {
+            "text": "Mix jawab",
+            "icon": "question",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin naya topic, nayi chat: AI [fresh] shuru karta hai.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Ek hi chat",
+          "text": "Sab topic mix"
+        },
+        "b": {
+          "label": "Nayi chat",
+          "text": "Sirf tumhara naya sawaal"
+        },
+        "bAt": 4,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Nayi chat ki [pehli] line, ye copy karo.",
+      "card": {
+        "type": "copy",
+        "title": "Nayi chat mein paste karo",
+        "text": "Naya topic hai. Main ___ hoon, mujhe ___ chahiye. Simple Hinglish mein batao.",
+        "copyAt": 5
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab jawab sirf [diet] ka, resume ka koi zikr nahi.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Naya topic hai. Mujhe ek simple diet plan chahiye.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Subah: oats, dopahar: dal chawal, raat: sabzi roti",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Clean jawab",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "No mix",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Har naye kaam ke liye, [naya] tab kholo.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Naya kaam",
+            "icon": "idea",
+            "at": 3
+          },
+          {
+            "text": "Nayi chat",
+            "icon": "chat",
+            "at": 6
+          },
+          {
+            "text": "Saaf jawab",
+            "icon": "check",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli chat pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "naye": "नए",
+    "sawaal": "सवाल",
+    "mein": "में",
+    "purani": "पुरानी",
+    "baatein": "बातें",
+    "ghusa": "घुसा",
+    "deta": "देता",
+    "hai": "है",
+    "ke": "के",
+    "baad": "बाद",
+    "poocha": "पूछा",
+    "jawab": "जवाब",
+    "aa": "आ",
+    "gaya": "गया",
+    "aage": "आगे",
+    "ek": "एक",
+    "jo": "जो",
+    "har": "हर",
+    "saaf": "साफ़",
+    "rakhta": "रखता",
+    "poori": "पूरी",
+    "yaad": "याद",
+    "rakhke": "रखके",
+    "banata": "बनाता",
+    "lekin": "लेकिन",
+    "naya": "नया",
+    "nayi": "नई",
+    "shuru": "शुरू",
+    "karta": "करता",
+    "ki": "की",
+    "pehli": "पहली",
+    "ye": "ये",
+    "karo": "करो",
+    "ab": "अब",
+    "sirf": "सिर्फ़",
+    "ka": "का",
+    "koi": "कोई",
+    "zikr": "ज़िक्र",
+    "nahi": "नहीं",
+    "kaam": "काम",
+    "liye": "लिए",
+    "kholo": "खोलो",
+    "aur": "और"
+  },
+  "caption": "AI naye sawaal mein purani baatein mila deta hai? Ek rule yaad rakho: naya topic, nayi chat 👇\n\nNayi chat ki pehli line:\n\"Naya topic hai. Main ___ hoon, mujhe ___ chahiye. Simple Hinglish mein batao.\"\n\nSave karo, agli baar kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiprompts #chatgpttips #aitips"
+}

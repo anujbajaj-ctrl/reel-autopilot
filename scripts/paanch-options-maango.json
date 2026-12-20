@@ -1,0 +1,268 @@
+{
+  "slug": "paanch-options-maango",
+  "title": "1 nahi, 5 options maango",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "AI se 1 nahi, 5 options maango, phir best chuno",
+  "loop": {
+    "promise": "ek line jo tumhe choice deti hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "AI ka pehla idea hi <final> maan lete ho?",
+      "card": {
+        "type": "board",
+        "label": "AI ka idea",
+        "title": "Option 1",
+        "value": "1/1",
+        "items": [
+          {
+            "text": "Baaki kahan?",
+            "label": "Dekhe nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 6
+          }
+        ]
+      },
+      "stamp": {
+        "text": "BETTER TARIKA",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Ek idea maanga, ek mila, wahi <average> wala.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Reel ka ek hook do.",
+            "at": 3
+          },
+          {
+            "from": "ai",
+            "text": "(example) AI se kaam fast karo!",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Average",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo tumhe [choice] deti hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Best kaise chuno",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Pehla jawab aksar sabse [safe] aur common hota hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Pehla jawab",
+            "icon": "chat",
+            "at": 2
+          },
+          {
+            "text": "Sabse safe",
+            "icon": "target",
+            "at": 5
+          },
+          {
+            "text": "Common",
+            "icon": "repeat",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin paanch maango, toh [best] tum khud chunte ho.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "1 option",
+          "text": "Jo mila, wahi chalega"
+        },
+        "b": {
+          "label": "5 options",
+          "text": "Tum best chunte ho"
+        },
+        "bAt": 3,
+        "winAt": 6
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, kisi bhi idea ke liye.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Iske 5 alag options do, har ek alag style mein. Phir batao kaunsa best hai aur kyun.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab paanch [alag] options, aur tum best chuno.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Reel ke 5 alag hook do, alag style mein.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) 1. Sawaal 2. Shock line 3. Story 4. Galti 5. Number",
+            "tone": "green",
+            "at": 3
+          }
+        ],
+        "pills": [
+          {
+            "text": "5 choice",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 4
+          },
+          {
+            "text": "Tum chuno",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Ek mila toh [guess], paanch mile toh [choice].",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "1 option = guess",
+            "icon": "question",
+            "at": 3
+          },
+          {
+            "text": "5 options = choice",
+            "icon": "check",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle idea pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ka": "का",
+    "pehla": "पहला",
+    "hi": "ही",
+    "maan": "मान",
+    "lete": "लेते",
+    "ho": "हो",
+    "ek": "एक",
+    "maanga": "माँगा",
+    "mila": "मिला",
+    "wahi": "वही",
+    "wala": "वाला",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "tumhe": "तुम्हें",
+    "deti": "देती",
+    "jawab": "जवाब",
+    "aksar": "अक्सर",
+    "sabse": "सबसे",
+    "aur": "और",
+    "hota": "होता",
+    "lekin": "लेकिन",
+    "paanch": "पाँच",
+    "maango": "माँगो",
+    "toh": "तो",
+    "tum": "तुम",
+    "khud": "ख़ुद",
+    "chunte": "चुनते",
+    "ye": "ये",
+    "karo": "करो",
+    "kisi": "किसी",
+    "bhi": "भी",
+    "ke": "के",
+    "liye": "लिए",
+    "ab": "अब",
+    "alag": "अलग",
+    "chuno": "चुनो",
+    "mile": "मिले"
+  },
+  "caption": "AI ka pehla idea hi final maan lete ho? 1 nahi, 5 maango 👇\n\n\"Iske 5 alag options do, har ek alag style mein. Phir batao kaunsa best hai aur kyun.\"\n\nHook, caption, naam, subject line, kisi pe bhi chalta hai.\n\nSave karo, agle idea pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiprompts #chatgpttips #contentideas"
+}

@@ -1,0 +1,276 @@
+{
+  "slug": "pdf-sawaal-poochho",
+  "title": "Lambe PDF se sawaal poochho",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Lambe PDF ko samajhne ka sahi tarika: summary nahi, sawaal pucho",
+  "loop": {
+    "promise": "ek line jo PDF se seedha jawab nikalti hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Lambe PDF ki [summary] padhke bhi <bhool> jaate ho?",
+      "card": {
+        "type": "board",
+        "label": "AI ki summary",
+        "title": "Lamba PDF",
+        "value": "TL;DR",
+        "items": [
+          {
+            "text": "Yaad kya hai?",
+            "label": "Gayab",
+            "icon": "question",
+            "tone": "red",
+            "at": 6
+          }
+        ]
+      },
+      "stamp": {
+        "text": "ASLI TARIKA",
+        "tone": "brand",
+        "at": 8
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Summary mein tumhara [asli] sawaal <gayab> hota hai.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Is PDF ki summary do.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "Ye PDF company ke baare mein hai.",
+            "tone": "red",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Generic",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai: PDF se seedha jawab.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Summary ki galti",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Kaam ka jawab",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Summary sabke liye [ek jaisi] hoti hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Ek hi PDF",
+            "icon": "file",
+            "at": 2
+          },
+          {
+            "text": "Sabko same",
+            "icon": "user",
+            "at": 4
+          },
+          {
+            "text": "Tumhara kaam?",
+            "icon": "question",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin [sawaal] poochho, PDF seedha tumse baat karega.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Summary",
+          "text": "Sabke liye ek jaisi"
+        },
+        "b": {
+          "label": "Sawaal",
+          "text": "Tumhare kaam ka jawab"
+        },
+        "bAt": 4,
+        "winAt": 7
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, PDF ke saath bhejo.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Main D2C seller hoon. Is PDF se mere kaam ki 3 baatein page number ke saath batao.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab jawab [tumhare] kaam ka, page number ke saath.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Main D2C seller hoon. Is PDF se 3 kaam ki baatein batao.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) 1. Return rule, page 4 2. Fees, page 9",
+            "tone": "green",
+            "at": 3
+          }
+        ],
+        "pills": [
+          {
+            "text": "Page number",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 6
+          },
+          {
+            "text": "Apna kaam",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Kholne se [pehle] sawaal likho, phir AI se poochho.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Sawaal likho",
+            "icon": "pencil",
+            "at": 4
+          },
+          {
+            "text": "AI se poochho",
+            "icon": "chat",
+            "at": 7
+          },
+          {
+            "text": "Jawab lo",
+            "icon": "check",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle PDF pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "lambe": "लंबे",
+    "ki": "की",
+    "padhke": "पढ़के",
+    "bhi": "भी",
+    "bhool": "भूल",
+    "jaate": "जाते",
+    "ho": "हो",
+    "mein": "में",
+    "tumhara": "तुम्हारा",
+    "asli": "असली",
+    "sawaal": "सवाल",
+    "gayab": "ग़ायब",
+    "hota": "होता",
+    "hai": "है",
+    "aage": "आगे",
+    "ek": "एक",
+    "se": "से",
+    "seedha": "सीधा",
+    "jawab": "जवाब",
+    "sabke": "सबके",
+    "liye": "लिए",
+    "jaisi": "जैसी",
+    "lekin": "लेकिन",
+    "poochho": "पूछो",
+    "tumse": "तुमसे",
+    "baat": "बात",
+    "karega": "करेगा",
+    "ye": "ये",
+    "karo": "करो",
+    "ke": "के",
+    "saath": "साथ",
+    "bhejo": "भेजो",
+    "ab": "अब",
+    "tumhare": "तुम्हारे",
+    "kaam": "काम",
+    "ka": "का",
+    "kholne": "खोलने",
+    "pehle": "पहले",
+    "likho": "लिखो",
+    "phir": "फिर",
+    "aur": "और"
+  },
+  "caption": "Lambe PDF ki summary padhke bhi kuch yaad nahi rehta? Summary nahi, ye line try karo 👇\n\n\"Main D2C seller hoon. Is PDF se mere kaam ki 3 baatein page number ke saath batao.\"\n\nPDF kholne se pehle apna sawaal likho, phir AI se poochho. ChatGPT, Claude, Gemini, sab mein chalta hai.\n\nSave karo, agle PDF pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiprompts #chatgpttips #pdfhacks"
+}

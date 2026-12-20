@@ -1,0 +1,275 @@
+{
+  "slug": "ai-role-do",
+  "title": "AI ko role do",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "AI ko role do: \"tum ek strict editor ho\"",
+  "loop": {
+    "promise": "ek line jo AI ko strict editor banati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Tumhari writing pe AI sirf <tareef> karta hai?",
+      "card": {
+        "type": "board",
+        "label": "AI ka feedback",
+        "title": "Tumhara draft",
+        "value": "10/10",
+        "items": [
+          {
+            "text": "Galtiyan?",
+            "label": "Chhupi",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "ASLI EDITOR",
+        "tone": "brand",
+        "at": 6
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Poocho kaisa hai, jawab aata hai: <bahut badhiya>.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Mera post kaisa hai?",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "Bahut badhiya likha hai!",
+            "tone": "red",
+            "at": 6
+          }
+        ],
+        "pills": [
+          {
+            "text": "Sirf tareef",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo AI ko [strict] banati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Wajah",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Strict feedback",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Bina role ke AI [polite] assistant banke jawab deta hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Koi role nahi",
+            "icon": "question",
+            "at": 2
+          },
+          {
+            "text": "Polite assistant",
+            "icon": "user",
+            "at": 6
+          },
+          {
+            "text": "Sirf tareef",
+            "icon": "chat",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin role do, toh wahi AI [galtiyan] pakadta hai.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Assistant",
+          "text": "Sirf tareef karta hai"
+        },
+        "b": {
+          "label": "Strict editor",
+          "text": "Har galti pakadta hai"
+        },
+        "bAt": 4,
+        "winAt": 7
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, apne draft se pehle.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Tum ek strict editor ho. Is draft ki har galti batao, tareef mat karo.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab feedback [kaam ka]: kya kaato, kya badlo.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Tum ek strict editor ho. Is draft ki har galti batao.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) 1. Hook slow hai 2. Line 3 lambi hai 3. CTA missing",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Clear galti",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "No tareef",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Post se [pehle] AI editor se galtiyan pakdwao.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Draft likho",
+            "icon": "pencil",
+            "at": 2
+          },
+          {
+            "text": "Editor role do",
+            "icon": "user",
+            "at": 5
+          },
+          {
+            "text": "Galti theek karo",
+            "icon": "check",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle draft pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "tumhari": "तुम्हारी",
+    "pe": "पे",
+    "sirf": "सिर्फ़",
+    "tareef": "तारीफ़",
+    "karta": "करता",
+    "hai": "है",
+    "poocho": "पूछो",
+    "kaisa": "कैसा",
+    "jawab": "जवाब",
+    "aata": "आता",
+    "bahut": "बहुत",
+    "badhiya": "बढ़िया",
+    "aage": "आगे",
+    "ek": "एक",
+    "jo": "जो",
+    "ko": "को",
+    "banati": "बनाती",
+    "bina": "बिना",
+    "ke": "के",
+    "banke": "बनके",
+    "deta": "देता",
+    "lekin": "लेकिन",
+    "do": "दो",
+    "toh": "तो",
+    "wahi": "वही",
+    "galtiyan": "गलतियाँ",
+    "pakadta": "पकड़ता",
+    "ye": "ये",
+    "karo": "करो",
+    "apne": "अपने",
+    "se": "से",
+    "pehle": "पहले",
+    "ab": "अब",
+    "kaam": "काम",
+    "ka": "का",
+    "kya": "क्या",
+    "kaato": "काटो",
+    "badlo": "बदलो",
+    "pakdwao": "पकड़वाओ",
+    "aur": "और"
+  },
+  "caption": "AI tumhari har writing ko \"badhiya\" bolta hai? Ye line usse strict editor bana deti hai 👇\n\n\"Tum ek strict editor ho. Is draft ki har galti batao, tareef mat karo.\"\n\nPost, email ya script, kuch bhi bhejne se pehle try karo. ChatGPT, Claude, Gemini, sab mein chalta hai.\n\nSave karo, agle draft pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiprompts #chatgpttips #writingtips"
+}

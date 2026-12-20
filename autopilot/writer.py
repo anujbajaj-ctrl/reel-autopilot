@@ -32,7 +32,8 @@ Retention rules (most important: people must watch to the last second)
 - 8-9 scenes, 50-75 spoken words in total (about 22 seconds), Roman Hinglish, one idea only.
 - Every scene at most 10 spoken words (about 3 seconds). Every scene adds NEW information; never repeat the hook or an earlier line.
 - Scene "hook" (at most 9 words): name the pain or a surprising claim that is easy to get in 2 seconds, no greeting.
-  It must NOT give away the fix: the viewer has to stay to get it. Card "board" with exactly 1 item, plus a "stamp" that teases (not the answer).
+  It must NOT give away the fix: the viewer has to stay to get it. Card "board" with exactly 1 item, plus a "stamp" that teases (not the answer)
+  and appears at least 2 words before the hook ends.
 - Scene 2 or 3 opens a loop: promise something specific that only comes later (the line to copy, the result). Put it in
   "loop": {{"promise": "...", "payoffId": "<id of the scene that pays it off>"}}, and pay it off in that scene.
 - Show, don't lecture: at most one short "why" scene, and the fix starts by about the 10th second.
@@ -170,6 +171,9 @@ def problems(s):
         last = max([v for k, v in walk(card) if re.fullmatch(r"at|[a-z]+At", k) and isinstance(v, int)] or [0])
         if s.get("style") != "studio" and card and name != "hook" and last >= n > 3:
             out.append(f"{name}: the last reveal is on the last word; put it at word {n - 1} or earlier so it is seen before the cut")
+        stamp_at = (x.get("stamp") or {}).get("at")
+        if name == "hook" and s.get("style") != "studio" and isinstance(stamp_at, int) and stamp_at > n - 2:
+            out.append(f"hook: the stamp comes too late to be read; put it at word {n - 2} or earlier")
         if s.get("style") != "studio" and card and card.get("type") != "copy" and reveals < 2:
             out.append(f"{name}: the card needs at least 2 timed reveals so the screen keeps changing")
         if s.get("style") == "studio":  # scripts in the older look were checked when they were made

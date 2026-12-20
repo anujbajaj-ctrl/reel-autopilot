@@ -1,0 +1,279 @@
+{
+  "slug": "saal-ka-goal",
+  "title": "Naye saal ka goal",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Naye saal ka goal AI ko do: \"ise weekly steps mein todo\"",
+  "loop": {
+    "promise": "ek line jo goal ko weekly kaam banati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Naye saal ka goal, aur Feb tak <bhool> gaye?",
+      "card": {
+        "type": "board",
+        "label": "2027 ka goal",
+        "title": "Fit hona hai",
+        "value": "2027",
+        "items": [
+          {
+            "text": "Plan kahan?",
+            "label": "Gayab",
+            "icon": "question",
+            "tone": "red",
+            "at": 6
+          }
+        ]
+      },
+      "stamp": {
+        "text": "IS BAAR ALAG",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Goal bada hai, par aaj kya karna hai, <pata nahi>.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Mera goal: fit hona hai.",
+            "at": 3
+          },
+          {
+            "from": "ai",
+            "text": "(example) Exercise karo aur healthy khao!",
+            "tone": "red",
+            "at": 6
+          }
+        ],
+        "pills": [
+          {
+            "text": "No steps",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai: goal se [weekly] kaam.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kya hai",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 3
+          },
+          {
+            "text": "Weekly plan",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Bada goal [dimaag] ko darata hai, isliye shuru nahi hota.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Bada goal",
+            "icon": "target",
+            "at": 2
+          },
+          {
+            "text": "Dimaag dare",
+            "icon": "question",
+            "at": 4
+          },
+          {
+            "text": "Shuru nahi",
+            "icon": "clock",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin chhote steps mein todo, toh har hafta [jeet] hai.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Bada goal",
+          "text": "Kahan se shuru karun?"
+        },
+        "b": {
+          "label": "Weekly steps",
+          "text": "Is hafte bas ye karna hai"
+        },
+        "bAt": 4,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, apna goal saath likho.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Mera goal hai: ___. Ise 12 weekly steps mein todo, har step itna chhota ki 1 ghante mein ho jaye.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab har hafte ka [ek] kaam, saaf aur chhota.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Goal: fit hona. Ise 12 weekly steps mein todo.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Week 1: roz 15 min walk. Week 2: roz 3 litre paani.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Clear step",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Chhota kaam",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Goal saal ka hota hai, jeet [hafte] ki.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Saal ka goal",
+            "icon": "target",
+            "at": 2
+          },
+          {
+            "text": "Hafte ka step",
+            "icon": "calendar",
+            "at": 6
+          },
+          {
+            "text": "Har hafte jeet",
+            "icon": "check",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Naye saal pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "naye": "नए",
+    "saal": "साल",
+    "ka": "का",
+    "aur": "और",
+    "feb": "फ़रवरी",
+    "tak": "तक",
+    "bhool": "भूल",
+    "gaye": "गए",
+    "bada": "बड़ा",
+    "hai": "है",
+    "par": "पर",
+    "aaj": "आज",
+    "kya": "क्या",
+    "karna": "करना",
+    "pata": "पता",
+    "nahi": "नहीं",
+    "aage": "आगे",
+    "ek": "एक",
+    "se": "से",
+    "kaam": "काम",
+    "dimaag": "दिमाग़",
+    "ko": "को",
+    "darata": "डराता",
+    "isliye": "इसलिए",
+    "shuru": "शुरू",
+    "hota": "होता",
+    "lekin": "लेकिन",
+    "chhote": "छोटे",
+    "mein": "में",
+    "todo": "तोड़ो",
+    "toh": "तो",
+    "har": "हर",
+    "hafta": "हफ़्ता",
+    "jeet": "जीत",
+    "ye": "ये",
+    "karo": "करो",
+    "apna": "अपना",
+    "saath": "साथ",
+    "likho": "लिखो",
+    "ab": "अब",
+    "hafte": "हफ़्ते",
+    "saaf": "साफ़",
+    "chhota": "छोटा",
+    "ki": "की"
+  },
+  "caption": "Naye saal ka goal Feb tak bhool jaate ho? Is baar AI se use weekly steps mein todwao 👇\n\n\"Mera goal hai: ___. Ise 12 weekly steps mein todo, har step itna chhota ki 1 ghante mein ho jaye.\"\n\nGoal saal ka hota hai, jeet hafte ki.\n\nSave karo, 1 January ko kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#newyeargoals #aiprompts #chatgpttips"
+}

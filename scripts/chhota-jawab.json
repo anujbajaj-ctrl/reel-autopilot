@@ -1,0 +1,275 @@
+{
+  "slug": "chhota-jawab",
+  "title": "5 line mein jawab",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "AI ka answer lamba hai? Bolo: \"5 line mein, simple Hinglish mein\"",
+  "loop": {
+    "promise": "ek line jo jawab 5 line mein laati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "AI ka jawab itna [lamba] ki padhte hi <bore>?",
+      "card": {
+        "type": "board",
+        "label": "AI ka jawab",
+        "title": "Ek sawaal",
+        "value": "LONG",
+        "items": [
+          {
+            "text": "Kaam ki baat?",
+            "label": "Kahin chhupi",
+            "icon": "search",
+            "tone": "red",
+            "at": 6
+          }
+        ]
+      },
+      "stamp": {
+        "text": "SHORT KARO",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Ek simple sawaal, aur jawab mein <poora> essay.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Email kaise likhun?",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Email likhne ke 12 tareeke hain. Pehla, subject line...",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Bahut lamba",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai: jawab paanch line mein.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Lamba kyun",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 3
+          },
+          {
+            "text": "Short jawab",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Tumne [size] nahi bataya, toh AI sab likh deta hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Size nahi bataya",
+            "icon": "question",
+            "at": 3
+          },
+          {
+            "text": "AI sab likhe",
+            "icon": "file",
+            "at": 7
+          },
+          {
+            "text": "Lamba jawab",
+            "icon": "clock",
+            "at": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin size bolo, toh AI [seedha] point pe aata hai.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Bina size",
+          "text": "Poora essay"
+        },
+        "b": {
+          "label": "Size bolo",
+          "text": "Seedha point"
+        },
+        "bAt": 3,
+        "winAt": 7
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, sawaal ke end mein.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "5 line mein jawab do, simple Hinglish mein. Sirf kaam ki baat.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab paanch line, [seedhi] baat, ek minute mein padh lo.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Email kaise likhun? 5 line mein, simple Hinglish mein.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) 1. Subject chhota 2. Pehli line mein kaam 3. Ek ask...",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "5 line",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Simple",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Jitna chahiye utna [maango], AI utna hi dega.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Size batao",
+            "icon": "target",
+            "at": 2
+          },
+          {
+            "text": "Utna maango",
+            "icon": "chat",
+            "at": 4
+          },
+          {
+            "text": "Utna milega",
+            "icon": "check",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle sawaal pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ka": "का",
+    "jawab": "जवाब",
+    "itna": "इतना",
+    "lamba": "लंबा",
+    "ki": "की",
+    "padhte": "पढ़ते",
+    "hi": "ही",
+    "ek": "एक",
+    "sawaal": "सवाल",
+    "aur": "और",
+    "mein": "में",
+    "poora": "पूरा",
+    "aage": "आगे",
+    "hai": "है",
+    "paanch": "पाँच",
+    "tumne": "तुमने",
+    "nahi": "नहीं",
+    "bataya": "बताया",
+    "toh": "तो",
+    "sab": "सब",
+    "likh": "लिख",
+    "deta": "देता",
+    "lekin": "लेकिन",
+    "bolo": "बोलो",
+    "seedha": "सीधा",
+    "pe": "पे",
+    "aata": "आता",
+    "ye": "ये",
+    "karo": "करो",
+    "ke": "के",
+    "ab": "अब",
+    "seedhi": "सीधी",
+    "baat": "बात",
+    "padh": "पढ़",
+    "lo": "लो",
+    "jitna": "जितना",
+    "chahiye": "चाहिए",
+    "utna": "उतना",
+    "maango": "माँगो",
+    "dega": "देगा"
+  },
+  "caption": "AI ka jawab itna lamba ki padhne ka mann hi nahi karta? Sawaal ke end mein ye line lagao 👇\n\n\"5 line mein jawab do, simple Hinglish mein. Sirf kaam ki baat.\"\n\nJitna chahiye, utna maango.\n\nSave karo, agle sawaal pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiprompts #chatgpttips #aihacks"
+}
