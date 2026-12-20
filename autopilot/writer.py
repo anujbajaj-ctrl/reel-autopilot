@@ -45,6 +45,11 @@ Retention rules (most important: people must watch to the last second)
 - Last scene has id "end", text "Save karo, aur [follow] karo." and the same "end" block as the example.
 - The viewer must leave with something they can copy or do today.
 
+Level (important)
+- Speak to working professionals, founders and freelancers about a problem with real stakes: a job, money, a client, a deal, data.
+- The hook shows the cost of getting it wrong; the line to copy is something a smart person would not have thought of.
+- Legal, money, health or data-privacy topics say once (in the payoff or caption) that the final check is with an expert or the real document.
+
 Truth rules (important)
 - Only well-known, stable facts about AI tools. No invented features, prices, statistics, results, income or time savings.
 - Never claim that Anuj did, tested, earned or built something. Example content inside a card is labelled "(example)".
