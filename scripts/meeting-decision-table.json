@@ -1,0 +1,279 @@
+{
+  "slug": "meeting-decision-table",
+  "title": "Meeting ka action table",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Meeting khatam, par kya decide hua? \"decision, owner aur deadline ki table banao\"",
+  "loop": {
+    "promise": "ek line jo notes ko plan banati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Ek ghante ki meeting, par kya <decide> hua?",
+      "card": {
+        "type": "board",
+        "label": "Team meeting",
+        "title": "1 ghanta",
+        "value": "???",
+        "items": [
+          {
+            "text": "Kaun karega?",
+            "label": "Pata nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "YE KARO",
+        "tone": "brand",
+        "at": 6
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Sabne alag samjha, aur kaam [kisi] ne nahi kiya.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Alag samjha",
+            "icon": "user",
+            "at": 2
+          },
+          {
+            "text": "Koi owner nahi",
+            "icon": "question",
+            "at": 6
+          },
+          {
+            "text": "Kaam ruka",
+            "icon": "clock",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo notes ko plan banati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Action table",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Notes mein sab hai, par [owner] aur deadline nahi.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Meeting notes ka summary do.",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Team ne launch, budget aur hiring pe baat ki.",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Owner?",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin AI se [table] maango, har kaam ka maalik tay.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Summary",
+          "text": "Kya baat hui"
+        },
+        "b": {
+          "label": "Action table",
+          "text": "Kaun, kya, kab tak"
+        },
+        "bAt": 5,
+        "winAt": 9
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, notes ya transcript ke saath.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "In notes se table banao: decision, owner, deadline. Jo clear nahi, use 'pending' likho.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab har kaam ka [naam] aur date, sabko clear.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "In notes se table banao: decision, owner, deadline.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Launch: Riya, 10 Jan. Budget: Aman, pending.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Owner",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Deadline",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Meeting ke [paanch] minute baad, ye table sabko bhejo.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Notes",
+            "icon": "file",
+            "at": 2
+          },
+          {
+            "text": "Table",
+            "icon": "list",
+            "at": 6
+          },
+          {
+            "text": "Sabko bhejo",
+            "icon": "send",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli meeting pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "khatam": "ख़त्म",
+    "par": "पर",
+    "kya": "क्या",
+    "decide": "डिसाइड",
+    "hua": "हुआ",
+    "sabne": "सबने",
+    "alag": "अलग",
+    "samjha": "समझा",
+    "aur": "और",
+    "kaam": "काम",
+    "kisi": "किसी",
+    "ne": "ने",
+    "nahi": "नहीं",
+    "kiya": "किया",
+    "aage": "आगे",
+    "ek": "एक",
+    "hai": "है",
+    "jo": "जो",
+    "notes": "नोट्स",
+    "ko": "को",
+    "banati": "बनाती",
+    "mein": "में",
+    "sab": "सब",
+    "deadline": "डेडलाइन",
+    "lekin": "लेकिन",
+    "se": "से",
+    "maango": "माँगो",
+    "har": "हर",
+    "ka": "का",
+    "maalik": "मालिक",
+    "tay": "तय",
+    "ye": "ये",
+    "karo": "करो",
+    "ya": "या",
+    "ke": "के",
+    "saath": "साथ",
+    "ab": "अब",
+    "naam": "नाम",
+    "sabko": "सबको",
+    "paanch": "पाँच",
+    "minute": "मिनट",
+    "baad": "बाद",
+    "bhejo": "भेजो",
+    "ghante": "घंटे"
+  },
+  "caption": "Meeting khatam, par kya decide hua, kaun karega, kab tak? Ye line notes ko action table banati hai 👇\n\n\"In notes se table banao: decision, owner, deadline. Jo clear nahi, use 'pending' likho.\"\n\nConfidential meeting ho toh naam aur numbers pehle hata do. Meeting ke 5 minute baad table sabko bhejo.\n\nSave karo, agli meeting pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#productivity #corporatelife #aiatwork"
+}

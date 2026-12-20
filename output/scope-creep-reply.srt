@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:02,200
+Client har hafte extra kaam, paisa wahi?
+
+2
+00:00:02,367 --> 00:00:04,333
+Mana kiya toh client gaya, haan kaha toh loss.
+
+3
+00:00:04,500 --> 00:00:06,500
+Aage ek line hai, jo dono bachati hai.
+
+4
+00:00:06,467 --> 00:00:08,933
+Original scope saamne nahi, toh extra dikhta hi nahi.
+
+5
+00:00:09,000 --> 00:00:11,600
+Lekin scope saath do, AI extra kaam alag karega.
+
+6
+00:00:11,767 --> 00:00:13,833
+Ye line copy karo, client ki request ke saath.
+
+7
+00:00:13,967 --> 00:00:16,000
+Ab reply polite hai, aur extra kaam ka price bhi.
+
+8
+00:00:16,067 --> 00:00:17,367
+Na bolna nahi, price bolna seekho.
+
+9
+00:00:17,533 --> 00:00:20,267
+Save karo, aur follow karo.

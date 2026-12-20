@@ -1,0 +1,281 @@
+{
+  "slug": "freelance-pricing",
+  "title": "Freelance price kaise bolein",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Freelance price kitna rakhun? \"mere kaam ke 3 packages banao: basic, standard, premium\"",
+  "loop": {
+    "promise": "ek line jo client ko choice deti hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Client ne poocha kitna lagega, aur tum <atak> gaye?",
+      "card": {
+        "type": "board",
+        "label": "Client ka sawaal",
+        "title": "Kitna lagega?",
+        "value": "₹???",
+        "items": [
+          {
+            "text": "Kam bola?",
+            "label": "Loss",
+            "icon": "question",
+            "tone": "red",
+            "at": 6
+          }
+        ]
+      },
+      "stamp": {
+        "text": "PRO TARIKA",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Ek hi price bola, client ne seedha <discount> maanga.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Ek price",
+            "icon": "file",
+            "at": 3
+          },
+          {
+            "text": "Haan ya na",
+            "icon": "question",
+            "at": 5
+          },
+          {
+            "text": "Discount",
+            "icon": "clock",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo client ko choice deti hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kya",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "3 packages",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Ek price pe client sirf [haan ya na] sochta hai.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Logo design ka price kya bolun?",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Ek price bol do.",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Sirf ek",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin teen options do, sawaal badal jaata: [kaunsa] lun?",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Ek price",
+          "text": "Lun ya na lun?"
+        },
+        "b": {
+          "label": "3 packages",
+          "text": "Kaunsa lun?"
+        },
+        "bAt": 4,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, apne kaam ke saath.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Mere kaam ke 3 packages banao: basic, standard, premium. Har ek mein kya milega aur kya nahi, saaf likho.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab teen [clear] packages, har ek mein kya milega.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Logo design ke 3 packages banao: basic, standard, premium.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Basic: 1 logo. Standard: 3 options. Premium: + brand kit.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "3 choice",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Clear scope",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Price khud decide karo, AI sirf [structure] deta hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Price tum do",
+            "icon": "user",
+            "at": 3
+          },
+          {
+            "text": "Structure AI",
+            "icon": "spark",
+            "at": 6
+          },
+          {
+            "text": "Client chune",
+            "icon": "check",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli deal pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ne": "ने",
+    "poocha": "पूछा",
+    "kitna": "कितना",
+    "lagega": "लगेगा",
+    "aur": "और",
+    "tum": "तुम",
+    "atak": "अटक",
+    "gaye": "गए",
+    "ek": "एक",
+    "hi": "ही",
+    "bola": "बोला",
+    "seedha": "सीधा",
+    "maanga": "माँगा",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "ko": "को",
+    "deti": "देती",
+    "pe": "पे",
+    "sirf": "सिर्फ़",
+    "haan": "हाँ",
+    "ya": "या",
+    "na": "ना",
+    "sochta": "सोचता",
+    "lekin": "लेकिन",
+    "teen": "तीन",
+    "do": "दो",
+    "sawaal": "सवाल",
+    "badal": "बदल",
+    "jaata": "जाता",
+    "kaunsa": "कौनसा",
+    "lun": "लूँ",
+    "ye": "ये",
+    "karo": "करो",
+    "apne": "अपने",
+    "kaam": "काम",
+    "ke": "के",
+    "saath": "साथ",
+    "ab": "अब",
+    "har": "हर",
+    "mein": "में",
+    "kya": "क्या",
+    "milega": "मिलेगा",
+    "khud": "ख़ुद",
+    "decide": "डिसाइड",
+    "deta": "देता"
+  },
+  "caption": "Client ne poocha \"kitna lagega?\" aur tumne ek hi price bol diya? Ye line 3 packages banwati hai 👇\n\n\"Mere kaam ke 3 packages banao: basic, standard, premium. Har ek mein kya milega aur kya nahi, saaf likho.\"\n\nPrice tum khud decide karo, AI sirf structure deta hai.\n\nSave karo, agli deal pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#freelancing #pricing #aiprompts"
+}

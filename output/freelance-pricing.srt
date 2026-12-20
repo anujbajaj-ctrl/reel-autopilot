@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:02,233
+Client ne poocha kitna lagega, aur tum atak gaye?
+
+2
+00:00:02,367 --> 00:00:04,733
+Ek hi price bola, client ne seedha discount maanga.
+
+3
+00:00:04,867 --> 00:00:07,167
+Aage ek line hai, jo client ko choice deti hai.
+
+4
+00:00:07,233 --> 00:00:09,800
+Ek price pe client sirf haan ya na sochta hai.
+
+5
+00:00:09,800 --> 00:00:12,300
+Lekin teen options do, sawaal badal jaata: kaunsa lun?
+
+6
+00:00:12,400 --> 00:00:14,400
+Ye line copy karo, apne kaam ke saath.
+
+7
+00:00:14,533 --> 00:00:16,433
+Ab teen clear packages, har ek mein kya milega.
+
+8
+00:00:16,567 --> 00:00:19,100
+Price khud decide karo, AI sirf structure deta hai.
+
+9
+00:00:19,167 --> 00:00:21,967
+Save karo, aur follow karo.

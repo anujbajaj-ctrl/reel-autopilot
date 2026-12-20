@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:01,967
+Report mein ek galat number, aur bharosa khatam.
+
+2
+00:00:02,133 --> 00:00:04,600
+AI ne report likhi, tumne bina check kiye bhej di.
+
+3
+00:00:04,700 --> 00:00:07,067
+Aage ek line hai, jo galti bhejne se pehle pakadti.
+
+4
+00:00:07,233 --> 00:00:09,633
+AI number aur claim confident tone mein likhta hai.
+
+5
+00:00:09,633 --> 00:00:11,733
+Lekin AI se hi poocho: kya check karna hai?
+
+6
+00:00:11,767 --> 00:00:13,667
+Ye line copy karo, report bhejne se pehle.
+
+7
+00:00:13,833 --> 00:00:15,867
+Ab saari risky lines ek list mein, check karo.
+
+8
+00:00:15,967 --> 00:00:18,033
+AI likhta hai, par sign tumhara hota hai.
+
+9
+00:00:18,067 --> 00:00:20,867
+Save karo, aur follow karo.

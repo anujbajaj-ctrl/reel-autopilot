@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:01,400
+Ek link click, aur account khaali?
+
+2
+00:00:01,567 --> 00:00:03,700
+Scam emails ab bilkul asli jaise dikhte hain.
+
+3
+00:00:03,700 --> 00:00:06,167
+Aage ek line hai, jo scam ke signs dikhati hai.
+
+4
+00:00:06,233 --> 00:00:08,933
+Darr aur jaldi, scammer yahi do cheezein use karte hain.
+
+5
+00:00:08,933 --> 00:00:11,567
+Lekin click se pehle, AI se signs check karwao.
+
+6
+00:00:11,733 --> 00:00:13,967
+Ye line copy karo, email ka text paste karke.
+
+7
+00:00:14,133 --> 00:00:17,100
+Ab AI red flags dikhata hai: nakli domain, jhoothi jaldi.
+
+8
+00:00:17,267 --> 00:00:19,067
+Shak ho toh link nahi, official app kholo.
+
+9
+00:00:19,233 --> 00:00:22,000
+Save karo, aur follow karo.

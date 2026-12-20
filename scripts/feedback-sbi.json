@@ -1,0 +1,278 @@
+{
+  "slug": "feedback-sbi",
+  "title": "Feedback bina demotivate kiye",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Team ko feedback bina demotivate kiye: \"SBI format mein likho: situation, behaviour, impact\"",
+  "loop": {
+    "promise": "ek format jo feedback ko kaam ka banata hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Team ko feedback diya, aur wo <chup> ho gaye?",
+      "card": {
+        "type": "board",
+        "label": "1:1 meeting",
+        "title": "Feedback",
+        "value": "SILENT",
+        "items": [
+          {
+            "text": "Kya galat bola?",
+            "label": "Pata nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 6
+          }
+        ]
+      },
+      "stamp": {
+        "text": "ISKA FIX",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Tumne kaha: kaam <theek nahi>. Usne suna: tum bekaar ho.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Tumne kaha",
+            "icon": "chat",
+            "at": 2
+          },
+          {
+            "text": "Kaam theek nahi",
+            "icon": "question",
+            "at": 5
+          },
+          {
+            "text": "Usne suna: bekaar",
+            "icon": "user",
+            "at": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [format] hai, jo feedback ko kaam ka banata.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "SBI format",
+            "at": 4
+          },
+          {
+            "text": "Ready feedback",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Vague feedback [insaan] pe lagta hai, kaam pe nahi.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Rahul ka kaam theek nahi, feedback likho.",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Rahul, tumhe aur mehnat karni chahiye.",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Vague",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin SBI format mein, baat sirf [kaam] ki hoti hai.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Vague",
+          "text": "Tum mehnat nahi karte"
+        },
+        "b": {
+          "label": "SBI",
+          "text": "Kal deadline miss hui, launch ruka"
+        },
+        "bAt": 4,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, feedback likhne se pehle.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is feedback ko SBI format mein likho: Situation, Behaviour, Impact. Insaan pe nahi, kaam pe baat ho.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab feedback [clear] hai: kya hua, kya kiya, kya asar.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Is feedback ko SBI format mein likho.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Kal ki meeting mein report late aayi, client ko wait karna pada.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Situation",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 6
+          },
+          {
+            "text": "Impact",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Insaan pe nahi, [kaam] pe feedback do.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Situation",
+            "icon": "calendar",
+            "at": 2
+          },
+          {
+            "text": "Behaviour",
+            "icon": "user",
+            "at": 4
+          },
+          {
+            "text": "Impact",
+            "icon": "target",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli 1:1 pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "team": "टीम",
+    "ko": "को",
+    "diya": "दिया",
+    "aur": "और",
+    "wo": "वो",
+    "chup": "चुप",
+    "ho": "हो",
+    "gaye": "गए",
+    "tumne": "तुमने",
+    "kaha": "कहा",
+    "kaam": "काम",
+    "theek": "ठीक",
+    "nahi": "नहीं",
+    "usne": "उसने",
+    "suna": "सुना",
+    "tum": "तुम",
+    "bekaar": "बेकार",
+    "aage": "आगे",
+    "ek": "एक",
+    "hai": "है",
+    "jo": "जो",
+    "ka": "का",
+    "banata": "बनाता",
+    "insaan": "इंसान",
+    "pe": "पे",
+    "lagta": "लगता",
+    "lekin": "लेकिन",
+    "mein": "में",
+    "baat": "बात",
+    "sirf": "सिर्फ़",
+    "ki": "की",
+    "hoti": "होती",
+    "ye": "ये",
+    "karo": "करो",
+    "likhne": "लिखने",
+    "se": "से",
+    "pehle": "पहले",
+    "ab": "अब",
+    "kya": "क्या",
+    "hua": "हुआ",
+    "kiya": "किया",
+    "asar": "असर",
+    "do": "दो"
+  },
+  "caption": "Feedback diya aur team chup ho gayi? Shayad baat kaam pe nahi, insaan pe lagi. Ye line SBI format mein likhwati hai 👇\n\n\"Is feedback ko SBI format mein likho: Situation, Behaviour, Impact. Insaan pe nahi, kaam pe baat ho.\"\n\nSave karo, agli 1:1 pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#leadership #managertips #aiatwork"
+}

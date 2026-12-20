@@ -1,0 +1,271 @@
+{
+  "slug": "report-verify-karo",
+  "title": "Report bhejne se pehle",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Report bhejne se pehle: \"is report ke har number aur claim ki list do jo mujhe verify karna chahiye\"",
+  "loop": {
+    "promise": "ek line jo galti bhejne se pehle pakadti hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Report mein ek <galat> number, aur bharosa khatam.",
+      "card": {
+        "type": "board",
+        "label": "Boss ko report",
+        "title": "Q3 report",
+        "value": "ERROR",
+        "items": [
+          {
+            "text": "Kaunsa number?",
+            "label": "Check nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "BHEJNE SE PEHLE",
+        "tone": "brand",
+        "at": 6
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "AI ne report likhi, tumne bina check kiye bhej di.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Is data se report likho.",
+            "at": 3
+          },
+          {
+            "from": "ai",
+            "text": "(example) Sales 40% badhi, top city Pune.",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Unchecked",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo galti bhejne se pehle pakadti.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Risk kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Check list",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "AI number aur claim [confident] tone mein likhta hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Number",
+            "icon": "file",
+            "at": 2
+          },
+          {
+            "text": "Claim",
+            "icon": "chat",
+            "at": 4
+          },
+          {
+            "text": "Confident tone",
+            "icon": "question",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin AI se hi poocho: kya [check] karna hai?",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Seedha bhejo",
+          "text": "Galti boss pakdega"
+        },
+        "b": {
+          "label": "Checklist",
+          "text": "Galti tum pakdoge"
+        },
+        "bAt": 5,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, report bhejne se pehle.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is report ke har number aur claim ki list do jo mujhe source se verify karna chahiye.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab saari [risky] lines ek list mein, check karo.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Har number aur claim ki list do jo verify karna hai.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) 1. Sales 40% 2. Top city Pune 3. Q3 target",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Checklist",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Safe report",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "AI likhta hai, par [sign] tumhara hota hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "AI draft",
+            "icon": "pencil",
+            "at": 2
+          },
+          {
+            "text": "Tum check karo",
+            "icon": "search",
+            "at": 5
+          },
+          {
+            "text": "Tumhara naam",
+            "icon": "user",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli report pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "mein": "में",
+    "ek": "एक",
+    "galat": "ग़लत",
+    "aur": "और",
+    "bharosa": "भरोसा",
+    "khatam": "ख़त्म",
+    "ne": "ने",
+    "likhi": "लिखी",
+    "tumne": "तुमने",
+    "bina": "बिना",
+    "kiye": "किए",
+    "bhej": "भेज",
+    "di": "दी",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "galti": "गलती",
+    "bhejne": "भेजने",
+    "se": "से",
+    "pehle": "पहले",
+    "pakadti": "पकड़ती",
+    "tone": "टोन",
+    "likhta": "लिखता",
+    "lekin": "लेकिन",
+    "hi": "ही",
+    "poocho": "पूछो",
+    "kya": "क्या",
+    "karna": "करना",
+    "ye": "ये",
+    "karo": "करो",
+    "ab": "अब",
+    "saari": "सारी",
+    "par": "पर",
+    "sign": "साइन",
+    "tumhara": "तुम्हारा",
+    "hota": "होता"
+  },
+  "caption": "Report mein ek galat number, aur saalon ka bharosa khatam. AI se report likhwate ho toh bhejne se pehle ye line 👇\n\n\"Is report ke har number aur claim ki list do jo mujhe source se verify karna chahiye.\"\n\nPhir har item original data se milao. AI likhta hai, par sign tumhara hota hai.\n\nSave karo, agli report pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#aiatwork #chatgpttips #corporatelife"
+}

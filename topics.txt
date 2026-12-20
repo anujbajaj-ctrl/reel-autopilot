@@ -4,13 +4,13 @@
 AI ko ek example do, answer turant better ho jata hai
 AI se apna idea todwao: "is idea ki 3 sabse badi kamiyan batao"
 Lambe PDF ko samajhne ka sahi tarika: summary nahi, sawaal pucho
-AI ko role do: "tum ek strict editor ho"
-AI ka answer check kaise karein: source maango
-Ek hi chat mein sab mat pucho: naya topic, nayi chat
-AI se 1 nahi, 5 options maango, phir best chuno
-Naye saal ka goal AI ko do: "ise weekly steps mein todo"
-AI ka answer lamba hai? Bolo: "5 line mein, simple Hinglish mein"
-Pehla answer final nahi hota: "ise aur behtar karo, kya kami hai?"
+Report bhejne se pehle: "is report ke har number aur claim ki list do jo mujhe verify karna chahiye"
+Client har baar extra kaam maangta hai? "is request ko mere original scope se compare karo, extra kaam ka polite reply likho"
+Team ko feedback bina demotivate kiye: "SBI format mein likho: situation, behaviour, impact"
+Boss ko bad news deni hai? "BLUF mein likho: pehle conclusion, phir wajah, phir mera plan"
+Freelance price kitna rakhun? "mere kaam ke 3 packages banao: basic, standard, premium"
+Suspicious email ya message aaya? "isme scam ke signs batao" (link mat kholo, official app se check karo)
+Meeting khatam, par kya decide hua? "decision, owner aur deadline ki table banao"
 Company ka data AI mein paste karne se pehle: naam, number aur client details placeholders se badlo
 Plan launch karne se pehle pre-mortem: "maan lo 6 mahine baad ye fail ho gaya, top 5 wajah batao"
 Salary negotiation ki practice: "tum HR ho, mere counter-offer ko todne ki poori koshish karo"

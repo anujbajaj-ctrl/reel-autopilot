@@ -1,0 +1,262 @@
+{
+  "slug": "scam-email-check",
+  "title": "Scam email pehchano",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Suspicious email ya message aaya? \"isme scam ke signs batao\" (link mat kholo, official app se check karo)",
+  "loop": {
+    "promise": "ek line jo scam ke signs dikhati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Ek <link> click, aur account khaali?",
+      "card": {
+        "type": "board",
+        "label": "Urgent email",
+        "title": "KYC update karo",
+        "value": "24 HRS",
+        "items": [
+          {
+            "text": "Asli hai?",
+            "label": "Pata nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 3
+          }
+        ]
+      },
+      "stamp": {
+        "text": "RUKO",
+        "tone": "brand",
+        "at": 4
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Scam emails ab bilkul [asli] jaise dikhte hain.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Asli logo",
+            "icon": "spark",
+            "at": 3
+          },
+          {
+            "text": "Asli tone",
+            "icon": "chat",
+            "at": 5
+          },
+          {
+            "text": "Nakli link",
+            "icon": "question",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo scam ke signs dikhati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Scam kaise",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Safe step",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Darr aur [jaldi], scammer yahi do cheezein use karte hain.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Darr",
+            "icon": "bolt",
+            "at": 1
+          },
+          {
+            "text": "Jaldi",
+            "icon": "clock",
+            "at": 3
+          },
+          {
+            "text": "Click",
+            "icon": "send",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin click se pehle, AI se [signs] check karwao.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Seedha click",
+          "text": "Account risk mein"
+        },
+        "b": {
+          "label": "Pehle check",
+          "text": "Signs dikh gaye"
+        },
+        "bAt": 5,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, email ka text paste karke.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is message mein scam ke signs batao: sender, link, urgency, grammar. Link khole bina.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab AI [red flags] dikhata hai: nakli domain, jhoothi jaldi.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Is message mein scam ke signs batao.",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) 1. Domain bank ka nahi 2. 24 ghante ki dhamki 3. Link ajeeb",
+            "tone": "green",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Red flags",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 6
+          },
+          {
+            "text": "Safe",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Shak ho toh link nahi, [official] app kholo.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Link mat kholo",
+            "icon": "question",
+            "at": 4
+          },
+          {
+            "text": "Official app",
+            "icon": "check",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Family ko bhi kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ek": "एक",
+    "aur": "और",
+    "khaali": "ख़ाली",
+    "ab": "अब",
+    "bilkul": "बिलकुल",
+    "asli": "असली",
+    "jaise": "जैसे",
+    "dikhte": "दिखते",
+    "hain": "हैं",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "ke": "के",
+    "dikhati": "दिखाती",
+    "darr": "डर",
+    "jaldi": "जल्दी",
+    "yahi": "यही",
+    "do": "दो",
+    "cheezein": "चीज़ें",
+    "karte": "करते",
+    "lekin": "लेकिन",
+    "se": "से",
+    "pehle": "पहले",
+    "karwao": "करवाओ",
+    "ye": "ये",
+    "karo": "करो",
+    "ka": "का",
+    "paste": "पेस्ट",
+    "karke": "करके",
+    "dikhata": "दिखाता",
+    "nakli": "नकली",
+    "jhoothi": "झूठी",
+    "shak": "शक",
+    "ho": "हो",
+    "toh": "तो",
+    "nahi": "नहीं",
+    "kholo": "खोलो"
+  },
+  "caption": "Ek link click, aur account khaali. Scam emails ab bilkul asli dikhte hain. Click se pehle ye line 👇\n\n\"Is message mein scam ke signs batao: sender, link, urgency, grammar. Link khole bina.\"\n\nAI bhi galti kar sakta hai. Shak ho toh link nahi, bank ka official app ya number use karo. Password ya OTP kabhi kisi ko mat do.\n\nSave karo, family ko bhi kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#cybersafety #scamalert #aiprompts"
+}

@@ -58,59 +58,59 @@
   "link": "https://www.instagram.com/reel/DhLLjjgThrN/"
  },
  {
-  "at": "2026-12-21T00:05:34",
-  "topic": "AI ko role do: \"tum ek strict editor ho\"",
-  "slug": "ai-role-do",
+  "at": "2026-12-21T00:47:27",
+  "topic": "Report bhejne se pehle: \"is report ke har number aur claim ki list do jo mujhe verify karna chahiye\"",
+  "slug": "report-verify-karo",
   "status": "ready",
   "link": null,
-  "coverAt": 1.83
+  "coverAt": 1.7
  },
  {
-  "at": "2026-12-21T00:06:56",
-  "topic": "AI ka answer check kaise karein: source maango",
-  "slug": "ai-source-maango",
+  "at": "2026-12-21T00:48:53",
+  "topic": "Client har baar extra kaam maangta hai? \"is request ko mere original scope se compare karo, extra kaam ka polite reply likho\"",
+  "slug": "scope-creep-reply",
   "status": "ready",
   "link": null,
-  "coverAt": 1.63
+  "coverAt": 1.93
  },
  {
-  "at": "2026-12-21T00:08:37",
-  "topic": "Ek hi chat mein sab mat pucho: naya topic, nayi chat",
-  "slug": "nayi-chat-nayi-baat",
-  "status": "ready",
-  "link": null,
-  "coverAt": 2.33
- },
- {
-  "at": "2026-12-21T00:10:04",
-  "topic": "AI se 1 nahi, 5 options maango, phir best chuno",
-  "slug": "paanch-options-maango",
+  "at": "2026-12-21T00:50:20",
+  "topic": "Team ko feedback bina demotivate kiye: \"SBI format mein likho: situation, behaviour, impact\"",
+  "slug": "feedback-sbi",
   "status": "ready",
   "link": null,
   "coverAt": 1.67
  },
  {
-  "at": "2026-12-21T00:11:28",
-  "topic": "Naye saal ka goal AI ko do: \"ise weekly steps mein todo\"",
-  "slug": "saal-ka-goal",
-  "status": "ready",
-  "link": null,
-  "coverAt": 1.6
- },
- {
-  "at": "2026-12-21T00:12:57",
-  "topic": "AI ka answer lamba hai? Bolo: \"5 line mein, simple Hinglish mein\"",
-  "slug": "chhota-jawab",
+  "at": "2026-12-21T00:51:47",
+  "topic": "Boss ko bad news deni hai? \"BLUF mein likho: pehle conclusion, phir wajah, phir mera plan\"",
+  "slug": "bad-news-bluf",
   "status": "ready",
   "link": null,
   "coverAt": 1.8
  },
  {
-  "at": "2026-12-21T00:14:27",
-  "topic": "Pehla answer final nahi hota: \"ise aur behtar karo, kya kami hai?\"",
-  "slug": "pehla-jawab-final-nahi",
+  "at": "2026-12-21T00:53:16",
+  "topic": "Freelance price kitna rakhun? \"mere kaam ke 3 packages banao: basic, standard, premium\"",
+  "slug": "freelance-pricing",
   "status": "ready",
   "link": null,
-  "coverAt": 1.83
+  "coverAt": 1.97
+ },
+ {
+  "at": "2026-12-21T00:54:48",
+  "topic": "Suspicious email ya message aaya? \"isme scam ke signs batao\" (link mat kholo, official app se check karo)",
+  "slug": "scam-email-check",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.13
+ },
+ {
+  "at": "2026-12-21T00:56:16",
+  "topic": "Meeting khatam, par kya decide hua? \"decision, owner aur deadline ki table banao\"",
+  "slug": "meeting-decision-table",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.73
  }
 ]
