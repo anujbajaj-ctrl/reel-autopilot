@@ -1,0 +1,13 @@
+Excel formula copy kiya par samjha nahi? Ek galat hissa aur poori sheet galat. Ye line 👇
+
+"Ye formula likho aur har hissa ek line mein samjhao. Ek chhota example bhi do jisse main test kar saku."
+
+Sheet pe lagane se pehle chhote data pe test karo. Company data paste karne se pehle naam aur numbers hata do.
+
+Save karo, agli sheet pe kaam aayega.
+
+Follow @anuj_bajaj17 for AI workflows.
+
+Voice: ElevenLabs (AI)
+
+#excel #exceltips #aiatwork

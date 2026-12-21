@@ -1,0 +1,278 @@
+{
+  "slug": "pre-mortem-plan",
+  "title": "Launch se pehle pre-mortem",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Plan launch karne se pehle pre-mortem: \"maan lo 6 mahine baad ye fail ho gaya, top 5 wajah batao\"",
+  "loop": {
+    "promise": "ek line jo plan bachati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Plan perfect lagta hai, phir <fail> kyun hota?",
+      "card": {
+        "type": "board",
+        "label": "Launch plan",
+        "title": "Q1 launch",
+        "value": "FAIL?",
+        "items": [
+          {
+            "text": "Kya chhoot gaya?",
+            "label": "Pata nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "LAUNCH SE PEHLE",
+        "tone": "brand",
+        "at": 6
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Sab sochte hain, kya [sahi] jayega.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Best case",
+            "icon": "spark",
+            "at": 2
+          },
+          {
+            "text": "Koi risk nahi",
+            "icon": "check",
+            "at": 4
+          },
+          {
+            "text": "Launch",
+            "icon": "send",
+            "at": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo plan bachati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Risk list",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Team mein koi [risk] bolta nahi, sab haan bolte.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Plan kaisa hai?",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Bahut badhiya plan hai, launch karo!",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Sirf haan",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin ulta socho: maan lo plan [fail] ho gaya.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Normal",
+          "text": "Kya sahi jayega"
+        },
+        "b": {
+          "label": "Pre-mortem",
+          "text": "Kya galat ho sakta hai"
+        },
+        "bAt": 5,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, launch se pehle.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Maan lo 6 mahine baad ye plan fail ho gaya. Top 5 wajah batao, aur har ek ka bachav.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab risk [pehle] dikhte hain, launch ke baad nahi.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Maan lo plan fail ho gaya. Top 5 wajah?",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) 1. Budget kam 2. Owner clear nahi 3. Deadline tight",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Risk list",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Bachav",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Fail hone ki [practice] kaagaz pe, asli mein nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Fail socho",
+            "icon": "question",
+            "at": 2
+          },
+          {
+            "text": "Wajah likho",
+            "icon": "pencil",
+            "at": 5
+          },
+          {
+            "text": "Plan theek",
+            "icon": "check",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle plan pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "lagta": "लगता",
+    "hai": "है",
+    "phir": "फिर",
+    "kyun": "क्यों",
+    "hota": "होता",
+    "sab": "सब",
+    "sochte": "सोचते",
+    "hain": "हैं",
+    "kya": "क्या",
+    "sahi": "सही",
+    "jayega": "जाएगा",
+    "aage": "आगे",
+    "ek": "एक",
+    "jo": "जो",
+    "bachati": "बचाती",
+    "team": "टीम",
+    "mein": "में",
+    "koi": "कोई",
+    "bolta": "बोलता",
+    "nahi": "नहीं",
+    "haan": "हाँ",
+    "bolte": "बोलते",
+    "lekin": "लेकिन",
+    "ulta": "उल्टा",
+    "socho": "सोचो",
+    "maan": "मान",
+    "lo": "लो",
+    "ho": "हो",
+    "gaya": "गया",
+    "ye": "ये",
+    "karo": "करो",
+    "se": "से",
+    "pehle": "पहले",
+    "ab": "अब",
+    "dikhte": "दिखते",
+    "ke": "के",
+    "baad": "बाद",
+    "hone": "होने",
+    "ki": "की",
+    "kaagaz": "काग़ज़",
+    "pe": "पे",
+    "asli": "असली",
+    "aur": "और"
+  },
+  "caption": "Plan perfect lagta hai, phir bhi fail kyun hota hai? Kyunki sab sirf best case sochte hain. Launch se pehle ye line 👇\n\n\"Maan lo 6 mahine baad ye plan fail ho gaya. Top 5 wajah batao, aur har ek ka bachav.\"\n\nIse pre-mortem kehte hain. Risk kaagaz pe pakdo, asli mein nahi.\n\nSave karo, agle plan pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#projectmanagement #startup #aiatwork"
+}

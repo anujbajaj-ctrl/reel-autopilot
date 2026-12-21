@@ -1,0 +1,269 @@
+{
+  "slug": "excel-formula-explain",
+  "title": "Excel formula samjho",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Excel formula samajh nahi aata? \"ye formula likho aur har hissa ek line mein samjhao\"",
+  "loop": {
+    "promise": "ek line jo formula samjhati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Ek galat <formula>, aur poori sheet galat.",
+      "card": {
+        "type": "board",
+        "label": "Sales sheet",
+        "title": "Total",
+        "value": "#REF!",
+        "items": [
+          {
+            "text": "Formula samjha?",
+            "label": "Copy kiya",
+            "icon": "question",
+            "tone": "red",
+            "at": 4
+          }
+        ]
+      },
+      "stamp": {
+        "text": "YE KARO",
+        "tone": "brand",
+        "at": 5
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Internet se formula copy kiya, [samjha] kuch nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Google",
+            "icon": "search",
+            "at": 2
+          },
+          {
+            "text": "Copy paste",
+            "icon": "copy",
+            "at": 4
+          },
+          {
+            "text": "Samjha nahi",
+            "icon": "question",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo formula samjhati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Test",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Jo [samajh] nahi aata, wo galti pakad nahi paate.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Ye formula do.",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) =VLOOKUP(A2, Sheet2!A:C, 3, FALSE)",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Samjha?",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin formula ke saath [samjhana] bhi maango.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Sirf formula",
+          "text": "Copy aur hope"
+        },
+        "b": {
+          "label": "Formula+logic",
+          "text": "Har hissa samjho"
+        },
+        "bAt": 4,
+        "winAt": 6
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, apni problem ke saath.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Ye formula likho aur har hissa ek line mein samjhao. Ek chhota example bhi do jisse main test kar saku.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab har [hissa] samajh aata hai, galti bhi.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Har hissa ek line mein samjhao.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) A2: jo dhoondhna hai. 3: teesra column. FALSE: exact match.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Samjha",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Test",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Formula [chalana] nahi, samajhna seekho.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Formula",
+            "icon": "file",
+            "at": 1
+          },
+          {
+            "text": "Logic",
+            "icon": "idea",
+            "at": 2
+          },
+          {
+            "text": "Test",
+            "icon": "check",
+            "at": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli sheet pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ek": "एक",
+    "galat": "ग़लत",
+    "aur": "और",
+    "poori": "पूरी",
+    "se": "से",
+    "kiya": "किया",
+    "samjha": "समझा",
+    "kuch": "कुछ",
+    "nahi": "नहीं",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "samjhati": "समझाती",
+    "samajh": "समझ",
+    "aata": "आता",
+    "wo": "वो",
+    "galti": "गलती",
+    "pakad": "पकड़",
+    "paate": "पाते",
+    "lekin": "लेकिन",
+    "ke": "के",
+    "saath": "साथ",
+    "samjhana": "समझाना",
+    "bhi": "भी",
+    "maango": "माँगो",
+    "ye": "ये",
+    "karo": "करो",
+    "apni": "अपनी",
+    "ab": "अब",
+    "har": "हर",
+    "hissa": "हिस्सा",
+    "chalana": "चलाना",
+    "samajhna": "समझना",
+    "seekho": "सीखो"
+  },
+  "caption": "Excel formula copy kiya par samjha nahi? Ek galat hissa aur poori sheet galat. Ye line 👇\n\n\"Ye formula likho aur har hissa ek line mein samjhao. Ek chhota example bhi do jisse main test kar saku.\"\n\nSheet pe lagane se pehle chhote data pe test karo. Company data paste karne se pehle naam aur numbers hata do.\n\nSave karo, agli sheet pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#excel #exceltips #aiatwork"
+}

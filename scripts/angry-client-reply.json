@@ -1,0 +1,271 @@
+{
+  "slug": "angry-client-reply",
+  "title": "Gusse wale client ko reply",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Gusse wale client ko reply: \"pehle unki shikayat maano, phir solution do, koi excuse nahi\"",
+  "loop": {
+    "promise": "ek line jo gussa thanda karti hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Client gusse mein hai, aur tumhara <reply> aag lagayega.",
+      "card": {
+        "type": "board",
+        "label": "Client email",
+        "title": "Bahut late!",
+        "value": "ANGRY",
+        "items": [
+          {
+            "text": "Reply kya du?",
+            "label": "Gussa",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "BHEJNE SE PEHLE",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Pehli line mein [excuse], aur client aur bhadak gaya.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Delay ka reply likho.",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Delay hamari galti nahi thi, vendor late tha...",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Excuse",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo gussa thanda karti.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Safe reply",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Gusse mein insaan [solution] nahi, pehle sunwai chahta.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Gussa",
+            "icon": "chat",
+            "at": 2
+          },
+          {
+            "text": "Sunwai chahiye",
+            "icon": "user",
+            "at": 5
+          },
+          {
+            "text": "Phir solution",
+            "icon": "check",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin pehle [shikayat] maano, phir solution do.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Excuse",
+          "text": "Galti hamari nahi"
+        },
+        "b": {
+          "label": "Maano + fix",
+          "text": "Aap sahi hain, ye karenge"
+        },
+        "bAt": 4,
+        "winAt": 6
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, reply se pehle.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is client ka reply likho: pehle unki shikayat maano, phir solution aur date do, koi excuse nahi.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Reply mein [maafi], plan aur date, sab saaf.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Shikayat maano, phir solution do.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Aap sahi hain, delay hua. Fix kal tak bhejenge.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Trust",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Plan",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Client [galti] maaf karta hai, bahane nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Maano",
+            "icon": "check",
+            "at": 2
+          },
+          {
+            "text": "Fix do",
+            "icon": "bolt",
+            "at": 4
+          },
+          {
+            "text": "Date do",
+            "icon": "calendar",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle tough client pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "gusse": "गुस्से",
+    "mein": "में",
+    "hai": "है",
+    "aur": "और",
+    "tumhara": "तुम्हारा",
+    "aag": "आग",
+    "lagayega": "लगाएगा",
+    "pehli": "पहली",
+    "bhadak": "भड़क",
+    "gaya": "गया",
+    "aage": "आगे",
+    "ek": "एक",
+    "jo": "जो",
+    "gussa": "गुस्सा",
+    "thanda": "ठंडा",
+    "karti": "करती",
+    "insaan": "इंसान",
+    "nahi": "नहीं",
+    "pehle": "पहले",
+    "sunwai": "सुनवाई",
+    "chahta": "चाहता",
+    "lekin": "लेकिन",
+    "shikayat": "शिकायत",
+    "maano": "मानो",
+    "phir": "फिर",
+    "do": "दो",
+    "ye": "ये",
+    "karo": "करो",
+    "se": "से",
+    "maafi": "माफ़ी",
+    "sab": "सब",
+    "saaf": "साफ़",
+    "galti": "गलती",
+    "maaf": "माफ़",
+    "karta": "करता",
+    "bahane": "बहाने"
+  },
+  "caption": "Client gusse mein hai aur tumhari pehli line excuse hai? Gussa aur badhega. Reply se pehle ye line 👇\n\n\"Is client ka reply likho: pehle unki shikayat maano, phir solution aur date do, koi excuse nahi.\"\n\nWahi date likho jo tum sach mein de sakte ho. Bhejne se pehle khud padho.\n\nSave karo, agle tough client pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#clientmanagement #customerservice #aiatwork"
+}

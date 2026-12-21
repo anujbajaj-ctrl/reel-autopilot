@@ -1,0 +1,269 @@
+{
+  "slug": "data-mask-karo",
+  "title": "Company data AI mein",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Company ka data AI mein paste karne se pehle: naam, number aur client details placeholders se badlo",
+  "loop": {
+    "promise": "ek line jo data bachati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Client ka data AI mein <paste> kiya?",
+      "card": {
+        "type": "board",
+        "label": "Client file",
+        "title": "Deal sheet",
+        "value": "LEAK?",
+        "items": [
+          {
+            "text": "Naam, number, deal",
+            "label": "Bahar gaya?",
+            "icon": "question",
+            "tone": "red",
+            "at": 4
+          }
+        ]
+      },
+      "stamp": {
+        "text": "PASTE SE PEHLE",
+        "tone": "brand",
+        "at": 5
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Naam, number, deal, sab ek [chat] mein gaya.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Is client email ka reply likho.",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Reply ready. Naam, number aur deal amount use kiya.",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Data gaya",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo data bachati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Risk kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Safe reply",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Company policy client data [bahar] bhejna mana karti.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Client data",
+            "icon": "user",
+            "at": 2
+          },
+          {
+            "text": "Company policy",
+            "icon": "file",
+            "at": 5
+          },
+          {
+            "text": "Tumhari zimmedari",
+            "icon": "target",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin kaam rukega nahi, bas [asli] details badlo.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Asli data",
+          "text": "Rahul, 98xxx, 5 lakh"
+        },
+        "b": {
+          "label": "Placeholder",
+          "text": "[CLIENT], [PHONE], [AMOUNT]"
+        },
+        "bAt": 4,
+        "winAt": 7
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Details khud badlo, phir ye [line] saath do.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Maine asli details [CLIENT], [AMOUNT] jaise placeholders se badli hain. Reply mein inhe waise hi rakho.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Reply ready, asli [naam] tum baad mein bharo.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Placeholders waise hi rakho. Reply likho.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Dear [CLIENT], [AMOUNT] ka invoice attached hai.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Data safe",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Kaam done",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "AI ko [kaam] do, client ka data nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Details badlo",
+            "icon": "pencil",
+            "at": 2
+          },
+          {
+            "text": "AI se kaam",
+            "icon": "spark",
+            "at": 5
+          },
+          {
+            "text": "Asli naam bharo",
+            "icon": "user",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli client email pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ka": "का",
+    "mein": "में",
+    "paste": "पेस्ट",
+    "kiya": "किया",
+    "naam": "नाम",
+    "sab": "सब",
+    "ek": "एक",
+    "gaya": "गया",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "bachati": "बचाती",
+    "bahar": "बाहर",
+    "bhejna": "भेजना",
+    "mana": "मना",
+    "karti": "करती",
+    "lekin": "लेकिन",
+    "kaam": "काम",
+    "rukega": "रुकेगा",
+    "nahi": "नहीं",
+    "bas": "बस",
+    "asli": "असली",
+    "badlo": "बदलो",
+    "khud": "ख़ुद",
+    "phir": "फिर",
+    "ye": "ये",
+    "saath": "साथ",
+    "do": "दो",
+    "tum": "तुम",
+    "baad": "बाद",
+    "bharo": "भरो",
+    "ko": "को",
+    "karo": "करो",
+    "aur": "और"
+  },
+  "caption": "Client ka data AI mein paste kiya? Naam, number, deal sab bahar chala gaya. Paste se pehle ye karo 👇\n\nAsli naam, number aur amount ko [CLIENT], [PHONE], [AMOUNT] se badlo. Phir AI ko ye line do:\n\n\"Maine asli details [CLIENT], [AMOUNT] jaise placeholders se badli hain. Reply mein inhe waise hi rakho.\"\n\nAsli details baad mein khud bharo. Company ki AI policy hamesha follow karo.\n\nSave karo, agli client email pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#datasafety #aiatwork #corporatelife"
+}

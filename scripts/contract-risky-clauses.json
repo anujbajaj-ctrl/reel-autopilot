@@ -1,0 +1,267 @@
+{
+  "slug": "contract-risky-clauses",
+  "title": "Sign karne se pehle",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Offer letter ya contract sign karne se pehle: \"mere liye risky clauses simple mein batao\" (final check lawyer se)",
+  "loop": {
+    "promise": "ek line jo risky clause dikhati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Ek <clause> padha nahi, aur saal bhar phans gaye.",
+      "card": {
+        "type": "board",
+        "label": "Offer letter",
+        "title": "12 pages",
+        "value": "SIGN?",
+        "items": [
+          {
+            "text": "Clause 14 kya hai?",
+            "label": "Padha nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "SIGN SE PEHLE",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Lamba [contract], chhota font, aur seedha sign kar diya.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "12 pages",
+            "icon": "file",
+            "at": 2
+          },
+          {
+            "text": "Chhota font",
+            "icon": "search",
+            "at": 4
+          },
+          {
+            "text": "Seedha sign",
+            "icon": "pencil",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo risk dikhati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Sawaal list",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Bond, notice, non-compete, sab [legal] bhasha mein.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Bond",
+            "icon": "file",
+            "at": 1
+          },
+          {
+            "text": "Notice period",
+            "icon": "clock",
+            "at": 2
+          },
+          {
+            "text": "Non-compete",
+            "icon": "question",
+            "at": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin AI se [simple] bhasha mein samjho, phir poocho.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Seedha sign",
+          "text": "Baad mein pata"
+        },
+        "b": {
+          "label": "Pehle samjho",
+          "text": "Sawaal pehle poocho"
+        },
+        "bAt": 5,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, sign se pehle.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is contract ke risky clauses simple bhasha mein batao: notice period, bond, penalty, non-compete. Har ek ka asar bhi.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab risky [clauses] ki list, HR se poochne ke liye.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Risky clauses simple mein batao.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Clause 14: 6 mahine bond. Clause 9: 3 mahine notice.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Sawaal list",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Clear",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Final check [lawyer] se, AI sirf sawaal dhoondhta hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "AI se samjho",
+            "icon": "search",
+            "at": 2
+          },
+          {
+            "text": "HR se poocho",
+            "icon": "chat",
+            "at": 4
+          },
+          {
+            "text": "Lawyer check",
+            "icon": "check",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle offer letter pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ek": "एक",
+    "padha": "पढ़ा",
+    "nahi": "नहीं",
+    "aur": "और",
+    "saal": "साल",
+    "bhar": "भर",
+    "phans": "फँस",
+    "gaye": "गए",
+    "lamba": "लंबा",
+    "chhota": "छोटा",
+    "seedha": "सीधा",
+    "sign": "साइन",
+    "kar": "कर",
+    "diya": "दिया",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "dikhati": "दिखाती",
+    "sab": "सब",
+    "bhasha": "भाषा",
+    "mein": "में",
+    "lekin": "लेकिन",
+    "se": "से",
+    "samjho": "समझो",
+    "phir": "फिर",
+    "poocho": "पूछो",
+    "ye": "ये",
+    "karo": "करो",
+    "pehle": "पहले",
+    "ab": "अब",
+    "ki": "की",
+    "poochne": "पूछने",
+    "ke": "के",
+    "liye": "लिए",
+    "sirf": "सिर्फ़",
+    "sawaal": "सवाल",
+    "dhoondhta": "ढूँढता"
+  },
+  "caption": "Offer letter ya contract bina padhe sign kar diya? Ek clause saal bhar phansa sakta hai. Sign se pehle ye line 👇\n\n\"Is contract ke risky clauses simple bhasha mein batao: notice period, bond, penalty, non-compete. Har ek ka asar bhi.\"\n\nPaste karne se pehle naam, salary aur personal details hata do. AI galti kar sakta hai: bade faisle se pehle final check lawyer se karwao.\n\nSave karo, agle offer letter pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#offerletter #careertips #aiatwork"
+}

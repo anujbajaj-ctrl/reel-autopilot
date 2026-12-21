@@ -1,0 +1,259 @@
+{
+  "slug": "salary-practice-hr",
+  "title": "Salary negotiation practice",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Salary negotiation ki practice: \"tum HR ho, mere counter-offer ko todne ki poori koshish karo\"",
+  "loop": {
+    "promise": "ek line jo call ke liye ready karti hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Salary ki baat aate hi <chup> ho jaate ho?",
+      "card": {
+        "type": "board",
+        "label": "HR call",
+        "title": "Salary offer",
+        "value": "?",
+        "items": [
+          {
+            "text": "Counter kya bolun?",
+            "label": "Atak gaye",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "YE PRACTICE KARO",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Pehla offer aaya, tumne [turant] haan bola.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Pehla offer",
+            "icon": "file",
+            "at": 2
+          },
+          {
+            "text": "Turant haan",
+            "icon": "check",
+            "at": 5
+          },
+          {
+            "text": "Paisa chhoda",
+            "icon": "clock",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo ready karti hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Practice",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Negotiation skill hai, aur skill [practice] se aati.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Darr",
+            "icon": "question",
+            "at": 2
+          },
+          {
+            "text": "Practice nahi",
+            "icon": "clock",
+            "at": 5
+          },
+          {
+            "text": "Kam salary",
+            "icon": "target",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin AI ko [HR] banao, aur pehle practice karo.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Tum HR ho. Mera counter todo.",
+            "at": 3
+          },
+          {
+            "from": "ai",
+            "text": "(example) Budget fixed hai. Aapka number zyada kyun hai?",
+            "tone": "green",
+            "at": 6
+          }
+        ],
+        "pills": [
+          {
+            "text": "Practice",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, call se pehle.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Tum HR ho. Mere counter-offer ko todne ki poori koshish karo. Har jawab ke baad mujhe feedback do.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Asli call mein wahi [sawaal], par tum ready.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Bina practice",
+          "text": "Haan bol diya"
+        },
+        "b": {
+          "label": "Practice baad",
+          "text": "Counter ready"
+        },
+        "bAt": 4,
+        "winAt": 7
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Darr [practice] se jaata hai, hope se nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "AI HR",
+            "icon": "user",
+            "at": 2
+          },
+          {
+            "text": "Practice",
+            "icon": "repeat",
+            "at": 4
+          },
+          {
+            "text": "Confident call",
+            "icon": "target",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli salary talk pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "ki": "की",
+    "baat": "बात",
+    "aate": "आते",
+    "hi": "ही",
+    "chup": "चुप",
+    "ho": "हो",
+    "jaate": "जाते",
+    "pehla": "पहला",
+    "aaya": "आया",
+    "tumne": "तुमने",
+    "turant": "तुरंत",
+    "haan": "हाँ",
+    "bola": "बोला",
+    "aage": "आगे",
+    "ek": "एक",
+    "hai": "है",
+    "jo": "जो",
+    "karti": "करती",
+    "aur": "और",
+    "se": "से",
+    "aati": "आती",
+    "lekin": "लेकिन",
+    "ko": "को",
+    "banao": "बनाओ",
+    "pehle": "पहले",
+    "karo": "करो",
+    "ye": "ये",
+    "asli": "असली",
+    "mein": "में",
+    "wahi": "वही",
+    "sawaal": "सवाल",
+    "par": "पर",
+    "tum": "तुम",
+    "darr": "डर",
+    "jaata": "जाता",
+    "nahi": "नहीं"
+  },
+  "caption": "Salary ki baat aate hi chup ho jaate ho? Negotiation skill hai, aur skill practice se aati hai. Call se pehle ye line 👇\n\n\"Tum HR ho. Mere counter-offer ko todne ki poori koshish karo. Har jawab ke baad mujhe feedback do.\"\n\nApna number market research se khud tay karo.\n\nSave karo, agli salary talk pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#salarynegotiation #careergrowth #aiatwork"
+}

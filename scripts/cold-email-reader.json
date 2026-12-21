@@ -1,0 +1,273 @@
+{
+  "slug": "cold-email-reader",
+  "title": "Cold email ka reply",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Cold email ka reply nahi aata? \"ise padhne wale ki nazar se padho: wo kis line pe padhna band karega?\"",
+  "loop": {
+    "promise": "ek line jo email padhwati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Itne cold emails bheje, <reply> ek bhi nahi?",
+      "card": {
+        "type": "board",
+        "label": "Outbox",
+        "title": "Cold emails",
+        "value": "0",
+        "items": [
+          {
+            "text": "Kahan chhoda?",
+            "label": "Pata nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "BHEJNE SE PEHLE",
+        "tone": "brand",
+        "at": 6
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Pehli teen lines mein sirf [apni] tareef likhi.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Cold email likho.",
+            "at": 2
+          },
+          {
+            "from": "ai",
+            "text": "(example) Main 10 saal se experienced hoon, meri company...",
+            "tone": "red",
+            "at": 5
+          }
+        ],
+        "pills": [
+          {
+            "text": "Bore",
+            "icon": "question",
+            "tone": "red",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo email padhwati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Kya kaatna",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Padhne wala [busy] hai, ek line bore, email band.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Busy reader",
+            "icon": "user",
+            "at": 2
+          },
+          {
+            "text": "Bore line",
+            "icon": "question",
+            "at": 5
+          },
+          {
+            "text": "Delete",
+            "icon": "clock",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin AI ko [reader] banao, wahi batayega kahan chhoda.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Tum likho",
+          "text": "Apni baat"
+        },
+        "b": {
+          "label": "Reader bano",
+          "text": "Unki problem"
+        },
+        "bAt": 5,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, email bhejne se pehle.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Ise padhne wale ki nazar se padho: wo kis line pe padhna band karega, aur kyun?",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab pata hai kaunsi [line] kaatni hai.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Reader kis line pe band karega?",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Line 2 pe. Wo apni problem dhoondh raha hai, tumhara intro nahi.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Cut line 2",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Fix",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Unki [problem] se shuru karo, tareef se nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Unki problem",
+            "icon": "target",
+            "at": 2
+          },
+          {
+            "text": "Tumhara fix",
+            "icon": "bolt",
+            "at": 5
+          },
+          {
+            "text": "Ek ask",
+            "icon": "send",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli cold email pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "itne": "इतने",
+    "bheje": "भेजे",
+    "ek": "एक",
+    "bhi": "भी",
+    "nahi": "नहीं",
+    "pehli": "पहली",
+    "teen": "तीन",
+    "mein": "में",
+    "sirf": "सिर्फ़",
+    "apni": "अपनी",
+    "tareef": "तारीफ़",
+    "likhi": "लिखी",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "padhwati": "पढ़वाती",
+    "padhne": "पढ़ने",
+    "wala": "वाला",
+    "band": "बंद",
+    "lekin": "लेकिन",
+    "ko": "को",
+    "banao": "बनाओ",
+    "wahi": "वही",
+    "batayega": "बताएगा",
+    "kahan": "कहाँ",
+    "chhoda": "छोड़ा",
+    "ye": "ये",
+    "karo": "करो",
+    "bhejne": "भेजने",
+    "se": "से",
+    "pehle": "पहले",
+    "ab": "अब",
+    "pata": "पता",
+    "kaunsi": "कौनसी",
+    "kaatni": "काटनी",
+    "unki": "उनकी",
+    "shuru": "शुरू",
+    "aur": "और"
+  },
+  "caption": "Cold emails bhejte ho par reply nahi aata? Shayad reader teesri line pe hi ruk jaata hai. Bhejne se pehle ye line 👇\n\n\"Ise padhne wale ki nazar se padho: wo kis line pe padhna band karega, aur kyun?\"\n\nEmail unki problem se shuru karo, apni tareef se nahi.\n\nSave karo, agli cold email pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#coldemail #sales #aiatwork"
+}

@@ -54,4 +54,4 @@ def waiting():
 
 
 def used_topics():
-    return {r["topic"] for r in history() if r["status"] in ("posted", "ready", "unclear")}
+    return {r["topic"] for r in history() if r["status"] in ("posted", "ready", "unclear", "scheduled")}

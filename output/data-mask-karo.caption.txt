@@ -1,0 +1,15 @@
+Client ka data AI mein paste kiya? Naam, number, deal sab bahar chala gaya. Paste se pehle ye karo 👇
+
+Asli naam, number aur amount ko [CLIENT], [PHONE], [AMOUNT] se badlo. Phir AI ko ye line do:
+
+"Maine asli details [CLIENT], [AMOUNT] jaise placeholders se badli hain. Reply mein inhe waise hi rakho."
+
+Asli details baad mein khud bharo. Company ki AI policy hamesha follow karo.
+
+Save karo, agli client email pe kaam aayega.
+
+Follow @anuj_bajaj17 for AI workflows.
+
+Voice: ElevenLabs (AI)
+
+#datasafety #aiatwork #corporatelife

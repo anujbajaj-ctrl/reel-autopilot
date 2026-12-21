@@ -60,6 +60,8 @@ powershell -ExecutionPolicy Bypass -File schedule.ps1 -Post    make and post
 powershell -ExecutionPolicy Bypass -File schedule.ps1 -Remove  stop
 ```
 
+Reels can also be scheduled inside Instagram (Meta Business Suite, up to about 29 days ahead), so they post with the PC off. Record each one in `history.json` with `"status": "scheduled"` and `"scheduled_for"`: the queue then skips it and `--next` will not remake its topic.
+
 ## Connect Instagram
 
 Needed once, only for `--post`:

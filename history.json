@@ -112,5 +112,155 @@
   "status": "ready",
   "link": null,
   "coverAt": 1.73
+ },
+ {
+  "at": "2026-12-21T01:20:08",
+  "topic": "Report bhejne se pehle: \"is report ke har number aur claim ki list do jo mujhe verify karna chahiye\"",
+  "slug": "report-verify-karo",
+  "status": "scheduled",
+  "link": null,
+  "coverAt": 1.7,
+  "scheduled_for": "2026-12-21T17:00",
+  "via": "Meta Business Suite"
+ },
+ {
+  "at": "2026-12-21T01:22:22",
+  "topic": "Client har baar extra kaam maangta hai? \"is request ko mere original scope se compare karo, extra kaam ka polite reply likho\"",
+  "slug": "scope-creep-reply",
+  "status": "scheduled",
+  "link": null,
+  "coverAt": 1.93,
+  "scheduled_for": "2026-12-23T17:00",
+  "via": "Meta Business Suite"
+ },
+ {
+  "at": "2026-12-21T01:23:59",
+  "topic": "Team ko feedback bina demotivate kiye: \"SBI format mein likho: situation, behaviour, impact\"",
+  "slug": "feedback-sbi",
+  "status": "scheduled",
+  "link": null,
+  "coverAt": 1.67,
+  "scheduled_for": "2026-12-25T17:00",
+  "via": "Meta Business Suite"
+ },
+ {
+  "at": "2026-12-21T01:25:24",
+  "topic": "Boss ko bad news deni hai? \"BLUF mein likho: pehle conclusion, phir wajah, phir mera plan\"",
+  "slug": "bad-news-bluf",
+  "status": "scheduled",
+  "link": null,
+  "coverAt": 1.8,
+  "scheduled_for": "2026-12-28T17:00",
+  "via": "Meta Business Suite"
+ },
+ {
+  "at": "2026-12-21T01:26:50",
+  "topic": "Freelance price kitna rakhun? \"mere kaam ke 3 packages banao: basic, standard, premium\"",
+  "slug": "freelance-pricing",
+  "status": "scheduled",
+  "link": null,
+  "coverAt": 1.97,
+  "scheduled_for": "2026-12-30T17:00",
+  "via": "Meta Business Suite"
+ },
+ {
+  "at": "2026-12-21T01:28:56",
+  "topic": "Suspicious email ya message aaya? \"isme scam ke signs batao\" (link mat kholo, official app se check karo)",
+  "slug": "scam-email-check",
+  "status": "scheduled",
+  "link": null,
+  "coverAt": 1.13,
+  "scheduled_for": "2027-01-01T17:00",
+  "via": "Meta Business Suite"
+ },
+ {
+  "at": "2026-12-21T01:30:48",
+  "topic": "Meeting khatam, par kya decide hua? \"decision, owner aur deadline ki table banao\"",
+  "slug": "meeting-decision-table",
+  "status": "scheduled",
+  "link": null,
+  "coverAt": 1.73,
+  "scheduled_for": "2027-01-04T17:00",
+  "via": "Meta Business Suite"
+ },
+ {
+  "at": "2026-12-21T01:36:10",
+  "topic": "Company ka data AI mein paste karne se pehle: naam, number aur client details placeholders se badlo",
+  "slug": "data-mask-karo",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.3
+ },
+ {
+  "at": "2026-12-21T01:37:32",
+  "topic": "Plan launch karne se pehle pre-mortem: \"maan lo 6 mahine baad ye fail ho gaya, top 5 wajah batao\"",
+  "slug": "pre-mortem-plan",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.7
+ },
+ {
+  "at": "2026-12-21T01:38:54",
+  "topic": "Salary negotiation ki practice: \"tum HR ho, mere counter-offer ko todne ki poori koshish karo\"",
+  "slug": "salary-practice-hr",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.53
+ },
+ {
+  "at": "2026-12-21T01:40:20",
+  "topic": "Gusse wale client ko reply: \"pehle unki shikayat maano, phir solution do, koi excuse nahi\"",
+  "slug": "angry-client-reply",
+  "status": "ready",
+  "link": null,
+  "coverAt": 2.37
+ },
+ {
+  "at": "2026-12-21T01:41:49",
+  "topic": "Offer letter ya contract sign karne se pehle: \"mere liye risky clauses simple mein batao\" (final check lawyer se)",
+  "slug": "contract-risky-clauses",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.73
+ },
+ {
+  "at": "2026-12-21T01:43:15",
+  "topic": "Resume vs job description: \"is JD ke hisaab se mere resume mein kya missing hai, kuch jhootha mat jodo\"",
+  "slug": "resume-jd-gap",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.5
+ },
+ {
+  "at": "2026-12-21T14:29:42",
+  "topic": "Cold email ka reply nahi aata? \"ise padhne wale ki nazar se padho: wo kis line pe padhna band karega?\"",
+  "slug": "cold-email-reader",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.9
+ },
+ {
+  "at": "2026-12-21T14:31:10",
+  "topic": "Do job offers mein confused? \"mere criteria ko weight do aur dono offers ko score karo\"",
+  "slug": "job-offer-score",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.37
+ },
+ {
+  "at": "2026-12-21T14:32:38",
+  "topic": "Boss ke saath tough meeting se pehle: \"tum mera manager ho, mere proposal pe sabse tough 5 objections do\"",
+  "slug": "boss-objections-prep",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.6
+ },
+ {
+  "at": "2026-12-21T14:34:03",
+  "topic": "Excel formula samajh nahi aata? \"ye formula likho aur har hissa ek line mein samjhao\"",
+  "slug": "excel-formula-explain",
+  "status": "ready",
+  "link": null,
+  "coverAt": 1.63
  }
 ]

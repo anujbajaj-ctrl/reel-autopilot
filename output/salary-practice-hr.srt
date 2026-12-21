@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:01,800
+Salary ki baat aate hi chup ho jaate ho?
+
+2
+00:00:01,833 --> 00:00:03,567
+Pehla offer aaya, tumne turant haan bola.
+
+3
+00:00:03,733 --> 00:00:05,667
+Aage ek line hai, jo ready karti hai.
+
+4
+00:00:05,733 --> 00:00:07,867
+Negotiation skill hai, aur skill practice se aati.
+
+5
+00:00:08,000 --> 00:00:10,567
+Lekin AI ko HR banao, aur pehle practice karo.
+
+6
+00:00:10,733 --> 00:00:12,233
+Ye line copy karo, call se pehle.
+
+7
+00:00:12,400 --> 00:00:14,233
+Asli call mein wahi sawaal, par tum ready.
+
+8
+00:00:14,400 --> 00:00:16,033
+Darr practice se jaata hai, hope se nahi.
+
+9
+00:00:16,167 --> 00:00:18,967
+Save karo, aur follow karo.

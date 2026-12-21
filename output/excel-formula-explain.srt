@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:01,900
+Ek galat formula, aur poori sheet galat.
+
+2
+00:00:02,067 --> 00:00:04,367
+Internet se formula copy kiya, samjha kuch nahi.
+
+3
+00:00:04,500 --> 00:00:06,533
+Aage ek line hai, jo formula samjhati hai.
+
+4
+00:00:06,533 --> 00:00:08,500
+Jo samajh nahi aata, wo galti pakad nahi paate.
+
+5
+00:00:08,667 --> 00:00:10,300
+Lekin formula ke saath samjhana bhi maango.
+
+6
+00:00:10,467 --> 00:00:12,300
+Ye line copy karo, apni problem ke saath.
+
+7
+00:00:12,367 --> 00:00:14,067
+Ab har hissa samajh aata hai, galti bhi.
+
+8
+00:00:14,133 --> 00:00:15,600
+Formula chalana nahi, samajhna seekho.
+
+9
+00:00:15,767 --> 00:00:18,467
+Save karo, aur follow karo.

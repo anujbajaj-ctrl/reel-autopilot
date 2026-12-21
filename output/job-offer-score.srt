@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:01,633
+Do job offers, aur dimaag confused?
+
+2
+00:00:01,800 --> 00:00:03,633
+Sirf salary dekhi, baaki sab bhool gaye.
+
+3
+00:00:03,700 --> 00:00:05,333
+Aage ek line hai, jo confusion hatati.
+
+4
+00:00:05,500 --> 00:00:07,833
+Har insaan ke criteria alag, kisi aur ki salah nahi.
+
+5
+00:00:07,900 --> 00:00:10,167
+Lekin criteria ko weight do, aur dono ko score karo.
+
+6
+00:00:10,267 --> 00:00:12,200
+Ye line copy karo, dono offers ke saath.
+
+7
+00:00:12,300 --> 00:00:14,333
+Ab dono offers ek table mein, number ke saath.
+
+8
+00:00:14,467 --> 00:00:16,233
+Score madad karta hai, faisla tumhara hai.
+
+9
+00:00:16,367 --> 00:00:19,067
+Save karo, aur follow karo.

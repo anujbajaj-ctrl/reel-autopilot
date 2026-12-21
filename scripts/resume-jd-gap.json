@@ -1,0 +1,262 @@
+{
+  "slug": "resume-jd-gap",
+  "title": "Resume vs JD",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Resume vs job description: \"is JD ke hisaab se mere resume mein kya missing hai, kuch jhootha mat jodo\"",
+  "loop": {
+    "promise": "ek line jo gap dikhati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Har job pe apply, par <call> ek bhi nahi?",
+      "card": {
+        "type": "board",
+        "label": "Applications",
+        "title": "Is mahine",
+        "value": "0 call",
+        "items": [
+          {
+            "text": "Resume match?",
+            "label": "Pata nahi",
+            "icon": "question",
+            "tone": "red",
+            "at": 5
+          }
+        ]
+      },
+      "stamp": {
+        "text": "APPLY SE PEHLE",
+        "tone": "brand",
+        "at": 7
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Ek hi [resume], har job pe.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Ek resume",
+            "icon": "file",
+            "at": 2
+          },
+          {
+            "text": "Sab jobs",
+            "icon": "send",
+            "at": 3
+          },
+          {
+            "text": "No match",
+            "icon": "question",
+            "at": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo gap dikhati hai.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Gap list",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Recruiter JD ke [keywords] dhoondhta hai, tumhara resume nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "JD keywords",
+            "icon": "search",
+            "at": 2
+          },
+          {
+            "text": "Resume mein?",
+            "icon": "file",
+            "at": 5
+          },
+          {
+            "text": "Skip",
+            "icon": "clock",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin pehle [gap] dekho, phir sach se bharo.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Fake skills",
+          "text": "Interview mein pakde"
+        },
+        "b": {
+          "label": "Asli gap",
+          "text": "Sach se bharo"
+        },
+        "bAt": 4,
+        "winAt": 7
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, JD aur resume ke saath.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Is JD ke hisaab se mere resume mein kya missing hai? Sirf asli experience use karo, kuch jhootha mat jodo.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab pata hai kya [missing] hai.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "JD ke hisaab se kya missing hai?",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) SQL project upar dikhao. 'Stakeholder' keyword missing.",
+            "tone": "green",
+            "at": 3
+          }
+        ],
+        "pills": [
+          {
+            "text": "Gap list",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 4
+          },
+          {
+            "text": "Sach",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Har job ke liye [resume] thoda badlo, jhooth nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "JD padho",
+            "icon": "search",
+            "at": 2
+          },
+          {
+            "text": "Gap dekho",
+            "icon": "list",
+            "at": 5
+          },
+          {
+            "text": "Sach likho",
+            "icon": "pencil",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agli application pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "har": "हर",
+    "pe": "पे",
+    "par": "पर",
+    "ek": "एक",
+    "bhi": "भी",
+    "nahi": "नहीं",
+    "hi": "ही",
+    "aage": "आगे",
+    "hai": "है",
+    "jo": "जो",
+    "dikhati": "दिखाती",
+    "ke": "के",
+    "dhoondhta": "ढूँढता",
+    "tumhara": "तुम्हारा",
+    "lekin": "लेकिन",
+    "pehle": "पहले",
+    "dekho": "देखो",
+    "phir": "फिर",
+    "sach": "सच",
+    "se": "से",
+    "bharo": "भरो",
+    "ye": "ये",
+    "karo": "करो",
+    "aur": "और",
+    "saath": "साथ",
+    "ab": "अब",
+    "pata": "पता",
+    "kya": "क्या",
+    "liye": "लिए",
+    "thoda": "थोड़ा",
+    "badlo": "बदलो",
+    "jhooth": "झूठ"
+  },
+  "caption": "Har job pe apply kar rahe ho, par call nahi aata? Shayad resume JD se match hi nahi karta. Apply se pehle ye line 👇\n\n\"Is JD ke hisaab se mere resume mein kya missing hai? Sirf asli experience use karo, kuch jhootha mat jodo.\"\n\nPhone number aur address paste mat karo. Jo skill nahi hai, wo mat likho: interview mein pakdi jaati hai.\n\nSave karo, agli application pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#resumetips #jobsearch #aiatwork"
+}

@@ -1,0 +1,264 @@
+{
+  "slug": "job-offer-score",
+  "title": "Do offers mein confused",
+  "style": "clean",
+  "handle": "@anuj_bajaj17",
+  "language": "hi",
+  "endHoldSeconds": 1.8,
+  "topic": "Do job offers mein confused? \"mere criteria ko weight do aur dono offers ko score karo\"",
+  "loop": {
+    "promise": "ek line jo confusion hatati hai",
+    "payoffId": "line"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Do job offers, aur dimaag <confused>?",
+      "card": {
+        "type": "board",
+        "label": "Offer A vs B",
+        "title": "Kaunsa lun?",
+        "value": "A / B",
+        "items": [
+          {
+            "text": "Sirf salary dekhi",
+            "label": "Galti",
+            "icon": "question",
+            "tone": "red",
+            "at": 3
+          }
+        ]
+      },
+      "stamp": {
+        "text": "YE KARO",
+        "tone": "brand",
+        "at": 4
+      }
+    },
+    {
+      "id": "problem",
+      "ticket": {
+        "n": 1,
+        "name": "Problem"
+      },
+      "text": "Sirf [salary] dekhi, baaki sab bhool gaye.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Salary",
+            "icon": "target",
+            "at": 2
+          },
+          {
+            "text": "Growth?",
+            "icon": "question",
+            "at": 4
+          },
+          {
+            "text": "Commute?",
+            "icon": "clock",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "text": "Aage ek [line] hai, jo confusion hatati.",
+      "card": {
+        "type": "list",
+        "title": "Is reel mein",
+        "icon": "list",
+        "items": [
+          {
+            "text": "Galti kahan",
+            "at": 2
+          },
+          {
+            "text": "Copy wali line",
+            "at": 4
+          },
+          {
+            "text": "Score",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "ticket": {
+        "n": 2,
+        "name": "Wajah"
+      },
+      "text": "Har insaan ke [criteria] alag, kisi aur ki salah nahi.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Tumhari growth",
+            "icon": "target",
+            "at": 2
+          },
+          {
+            "text": "Tumhara time",
+            "icon": "clock",
+            "at": 5
+          },
+          {
+            "text": "Tumhari life",
+            "icon": "user",
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehook",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Lekin criteria ko [weight] do, aur dono ko score karo.",
+      "card": {
+        "type": "compare",
+        "a": {
+          "label": "Gut feel",
+          "text": "Confusion"
+        },
+        "b": {
+          "label": "Weighted score",
+          "text": "Saaf number"
+        },
+        "bAt": 5,
+        "winAt": 8
+      }
+    },
+    {
+      "id": "line",
+      "ticket": {
+        "n": 3,
+        "name": "Fix"
+      },
+      "text": "Ye [line] copy karo, dono offers ke saath.",
+      "card": {
+        "type": "copy",
+        "title": "Ye line copy karo",
+        "text": "Mere criteria ko weight do: salary, growth, learning, commute, team. Dono offers ko 10 mein score karo, kaaran ke saath.",
+        "copyAt": 4
+      }
+    },
+    {
+      "id": "result",
+      "ticket": {
+        "n": 4,
+        "name": "Result"
+      },
+      "text": "Ab dono offers ek [table] mein, number ke saath.",
+      "card": {
+        "type": "phone",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Dono offers ko score karo.",
+            "at": 1
+          },
+          {
+            "from": "ai",
+            "text": "(example) Offer A: 7.2, Offer B: 7.8. B mein learning zyada.",
+            "tone": "green",
+            "at": 4
+          }
+        ],
+        "pills": [
+          {
+            "text": "Score",
+            "icon": "check",
+            "tone": "green",
+            "side": "left",
+            "at": 5
+          },
+          {
+            "text": "Clear",
+            "icon": "check",
+            "tone": "green",
+            "side": "right",
+            "at": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "text": "Score [madad] karta hai, faisla tumhara hai.",
+      "card": {
+        "type": "flow",
+        "items": [
+          {
+            "text": "Criteria",
+            "icon": "list",
+            "at": 2
+          },
+          {
+            "text": "Score",
+            "icon": "target",
+            "at": 4
+          },
+          {
+            "text": "Tumhara faisla",
+            "icon": "user",
+            "at": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "text": "Save karo, aur [follow] karo.",
+      "end": {
+        "name": "Anuj Bajaj",
+        "tagline": "AI workflows · Self growth",
+        "note": "Agle bade faisle pe kaam aayega",
+        "followAt": 4
+      }
+    }
+  ],
+  "say": {
+    "do": "दो",
+    "aur": "और",
+    "dimaag": "दिमाग़",
+    "sirf": "सिर्फ़",
+    "dekhi": "देखी",
+    "baaki": "बाकी",
+    "sab": "सब",
+    "bhool": "भूल",
+    "gaye": "गए",
+    "aage": "आगे",
+    "ek": "एक",
+    "hai": "है",
+    "jo": "जो",
+    "hatati": "हटाती",
+    "har": "हर",
+    "insaan": "इंसान",
+    "ke": "के",
+    "alag": "अलग",
+    "kisi": "किसी",
+    "ki": "की",
+    "salah": "सलाह",
+    "nahi": "नहीं",
+    "lekin": "लेकिन",
+    "ko": "को",
+    "dono": "दोनों",
+    "karo": "करो",
+    "ye": "ये",
+    "saath": "साथ",
+    "ab": "अब",
+    "mein": "में",
+    "madad": "मदद",
+    "karta": "करता",
+    "faisla": "फ़ैसला",
+    "tumhara": "तुम्हारा"
+  },
+  "caption": "Do job offers aur dimaag confused? Sirf salary dekh ke faisla mat karo. Ye line 👇\n\n\"Mere criteria ko weight do: salary, growth, learning, commute, team. Dono offers ko 10 mein score karo, kaaran ke saath.\"\n\nWeight tum khud tay karo. Score madad karta hai, faisla tumhara hai.\n\nSave karo, agle bade faisle pe kaam aayega.\n\nFollow @anuj_bajaj17 for AI workflows.\n\nVoice: ElevenLabs (AI)\n\n#careeradvice #jobswitch #aiatwork"
+}

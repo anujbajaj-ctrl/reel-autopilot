@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:01,567
+Client ka data AI mein paste kiya?
+
+2
+00:00:01,733 --> 00:00:04,033
+Naam, number, deal, sab ek chat mein gaya.
+
+3
+00:00:04,133 --> 00:00:06,133
+Aage ek line hai, jo data bachati hai.
+
+4
+00:00:06,133 --> 00:00:08,533
+Company policy client data bahar bhejna mana karti.
+
+5
+00:00:08,700 --> 00:00:10,900
+Lekin kaam rukega nahi, bas asli details badlo.
+
+6
+00:00:11,067 --> 00:00:13,100
+Details khud badlo, phir ye line saath do.
+
+7
+00:00:13,167 --> 00:00:15,267
+Reply ready, asli naam tum baad mein bharo.
+
+8
+00:00:15,433 --> 00:00:17,233
+AI ko kaam do, client ka data nahi.
+
+9
+00:00:17,333 --> 00:00:20,100
+Save karo, aur follow karo.

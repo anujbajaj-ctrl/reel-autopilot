@@ -1,0 +1,35 @@
+1
+00:00:00,067 --> 00:00:01,967
+Plan perfect lagta hai, phir fail kyun hota?
+
+2
+00:00:02,133 --> 00:00:03,633
+Sab sochte hain, kya sahi jayega.
+
+3
+00:00:03,800 --> 00:00:05,800
+Aage ek line hai, jo plan bachati hai.
+
+4
+00:00:05,767 --> 00:00:07,800
+Team mein koi risk bolta nahi, sab haan bolte.
+
+5
+00:00:07,967 --> 00:00:10,133
+Lekin ulta socho: maan lo plan fail ho gaya.
+
+6
+00:00:10,200 --> 00:00:11,833
+Ye line copy karo, launch se pehle.
+
+7
+00:00:12,000 --> 00:00:13,967
+Ab risk pehle dikhte hain, launch ke baad nahi.
+
+8
+00:00:14,100 --> 00:00:16,067
+Fail hone ki practice kaagaz pe, asli mein nahi.
+
+9
+00:00:16,200 --> 00:00:18,900
+Save karo, aur follow karo.
