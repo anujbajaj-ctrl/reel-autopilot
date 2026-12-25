@@ -10,3 +10,4 @@ engine/faceless/
 engine/public/faceless/*/
 !engine/public/faceless/character/
 logs/
+youtube/upload/
